@@ -222,13 +222,16 @@ class ReviewedDecisionLedgerTests(unittest.TestCase):
         expected_models = self.fixture["models"]
         actual_models = self.manifest["models"]
         # The Task 5 fixture is historical. Later reviewed decisions have their
-        # own config and output-route assertions in test_mvsepless_september_review.
+        # own config and output-route assertions in test_mvsepless_september_review
+        # and test_mvsepless_december_review.
         later_reviewed_ids = {
             "mdx:bs_bowed_str2_gilliaaan",
             "mdx:bs_deeffect_gilliaaan",
+            "mdx:bs_delimit_becruily",
             "mdx:bs_invert_clean1_gilliaaan",
             "mdx:bs_pope_karaoke2_lambda",
             "mdx:mbr_karaoke1_gilliaaan",
+            "mdx:mbr_karaoke30112026_gabox",
             "mdx:mbr_mid_side3_gilliaaan",
             "mdx:mbr_xeno3",
         }
@@ -256,7 +259,11 @@ class ReviewedDecisionLedgerTests(unittest.TestCase):
         self.assertEqual(
             actual_karaoke_ids,
             set(self.fixture["karaoke_model_ids"])
-            | {"mdx:bs_pope_karaoke2_lambda", "mdx:mbr_karaoke1_gilliaaan"},
+            | {
+                "mdx:bs_pope_karaoke2_lambda",
+                "mdx:mbr_karaoke1_gilliaaan",
+                "mdx:mbr_karaoke30112026_gabox",
+            },
         )
 
     def test_current_scnet_mid_side_decision_pins_exact_evidence(self) -> None:

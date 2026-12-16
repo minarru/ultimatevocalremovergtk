@@ -76,6 +76,9 @@ _UNSUPPORTED_MODEL_TYPES: Dict[str, str] = {
 _UNSUPPORTED_ENTRY_IDS: Dict[str, str] = {
     "mbr_wsa": "Windowed Sink Attention Mel-Band not ported",
     "bs_cr_4stem_zf_turbo": "BS Conformer not ported",
+    "htr_drumsep": "HT-Roformer hybrid time branch not ported",
+    "mbr_stereoizer_a1_gilliaaan": "mono-input Stereoizer not supported",
+    "mbr_stereoizer_anime_jazzpear": "mono-input Stereoizer not supported",
 }
 
 
@@ -163,6 +166,8 @@ _CATEGORY_TABLE: Dict[str, Tuple[str, str]] = {
     "Кинематограф": ("Cinematic", INTENT_SPECIALTY_STEM),
     "Объёмный звук": ("Surround", INTENT_SPECIALTY_STEM),
     "Фантомный центр": ("Phantom centre", INTENT_SPECIALTY_STEM),
+    "Де-лимитер": ("De-limiter", INTENT_SPECIAL_FX),
+    "Стереоайзер": ("Stereoizer", INTENT_SPECIALTY_STEM),
     "Прочее": ("Other", INTENT_UNKNOWN),
 }
 
