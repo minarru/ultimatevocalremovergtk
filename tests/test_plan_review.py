@@ -42,6 +42,13 @@ def resolved_plan(*, ensemble: bool = False, conditional: bool = False):
     )
 
 
+def _sampled(plan: ResolvedJob, starts: dict[str, float]) -> ResolvedJob:
+    plan.settings.process.sample_mode = True
+    plan.settings.process.sample_mode_duration = 30
+    plan.settings.process.sample_starts = starts
+    return plan
+
+
 class PlanReviewPresentationTests(unittest.TestCase):
     def test_counts_distinguish_conditional_outputs(self):
         from ui.plan_review import review_presentation
@@ -135,6 +142,71 @@ class PlanReviewPresentationTests(unittest.TestCase):
         self.assertIn("/music/A & B.wav", view.technical)
         self.assertIn("mdx:a", view.technical)
         self.assertEqual(view.destination, "/out")
+
+    def test_sample_without_starts_reads_first_seconds(self):
+        from ui.plan_review import review_presentation
+
+        view = review_presentation(_sampled(resolved_plan(), {}))
+        self.assertEqual(view.sample, "First 30 s")
+        self.assertEqual(view.processing, "CPU · First 30 s")
+
+    def test_shared_start_reads_from_its_clock(self):
+        from ui.plan_review import review_presentation
+
+        view = review_presentation(_sampled(resolved_plan(), {"/music/A & B.wav": 75.0}))
+        self.assertEqual(view.sample, "30 s from 1:15")
+
+    def test_a_start_past_the_file_is_shown_pulled_back(self):
+        from unittest import mock
+
+        from ui.plan_review import review_presentation
+
+        plan = _sampled(resolved_plan(), {"/music/A & B.wav": 75.0})
+        with mock.patch("core.audio_probe.audio_duration_seconds", return_value=40.0):
+            view = review_presentation(plan)
+        self.assertEqual(view.sample, "30 s from 0:10")
+        details = json.loads(view.technical.split("\n\n", 1)[1])
+        self.assertEqual(details["processing"]["sample_starts"], {"/music/A & B.wav": 75.0})
+
+    def test_differing_starts_list_each_input(self):
+        from ui.plan_review import review_presentation
+
+        plan = resolved_plan()
+        second = PlannedInput("/music/C.wav", plan.inputs[0].naming, plan.inputs[0].outputs)
+        plan = _sampled(replace(plan, inputs=plan.inputs + (second,)), {"/music/A & B.wav": 75.0})
+        view = review_presentation(plan)
+        self.assertEqual(view.sample, "30 s, custom ranges")
+        self.assertIn("Sample starts: A & B.wav 1:15, C.wav 0:00", view.additional)
+
+    def test_shared_custom_length_reads_in_the_summary_and_warning(self):
+        from ui.plan_review import review_presentation
+
+        plan = _sampled(resolved_plan(), {"/music/A & B.wav": 75.0})
+        plan.settings.process.sample_lengths = {"/music/A & B.wav": 45.0}
+        view = review_presentation(plan)
+        self.assertEqual(view.sample, "45 s from 1:15")
+        self.assertIn("Only a 45-second sample of each input will be processed.", view.warnings)
+        details = json.loads(view.technical.split("\n\n", 1)[1])
+        self.assertEqual(details["processing"]["sample_lengths"], {"/music/A & B.wav": 45.0})
+
+    def test_differing_lengths_list_each_range(self):
+        from ui.plan_review import review_presentation
+
+        plan = resolved_plan()
+        second = PlannedInput("/music/C.wav", plan.inputs[0].naming, plan.inputs[0].outputs)
+        plan = _sampled(replace(plan, inputs=plan.inputs + (second,)), {"/music/A & B.wav": 75.0})
+        plan.settings.process.sample_lengths = {"/music/C.wav": 12.5}
+        view = review_presentation(plan)
+        self.assertEqual(view.sample, "Custom ranges")
+        self.assertIn(
+            "Sample ranges: A & B.wav 30 s from 1:15, C.wav 12.5 s from 0:00", view.additional
+        )
+        self.assertIn("Only a sample of each input will be processed.", view.warnings)
+
+    def test_sample_off_reads_full_tracks(self):
+        from ui.plan_review import review_presentation
+
+        self.assertEqual(review_presentation(resolved_plan()).sample, "Full tracks")
 
 
 @unittest.skipUnless(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"), "Needs GTK")

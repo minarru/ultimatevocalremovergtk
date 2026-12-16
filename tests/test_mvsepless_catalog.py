@@ -77,6 +77,32 @@ class ClassifyTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("Sink", reason)
 
+    def test_december_unrunnable_ids_denied(self) -> None:
+        for entry_id, model_type, needle in (
+            ("htr_drumsep", "bs_roformer", "HT-Roformer"),
+            ("mbr_stereoizer_a1_gilliaaan", "mel_band_roformer", "mono-input"),
+            ("mbr_stereoizer_anime_jazzpear", "mel_band_roformer", "mono-input"),
+        ):
+            with self.subTest(entry_id=entry_id):
+                ok, reason = classify_entry(entry_id, {"model_type": model_type, "full_name": "X"})
+                self.assertFalse(ok)
+                self.assertIn(needle, reason)
+
+    def test_december_categories_translate(self) -> None:
+        from core.model_stem_semantics import INTENT_SPECIAL_FX, INTENT_SPECIALTY_STEM
+        from core.mvsepless_catalog import translate_category
+
+        self.assertEqual(
+            translate_category("\u0414\u0435-\u043b\u0438\u043c\u0438\u0442\u0435\u0440"),
+            ("De-limiter", INTENT_SPECIAL_FX),
+        )
+        self.assertEqual(
+            translate_category(
+                "\u0421\u0442\u0435\u0440\u0435\u043e\u0430\u0439\u0437\u0435\u0440"
+            ),
+            ("Stereoizer", INTENT_SPECIALTY_STEM),
+        )
+
     def test_skip_connection_ids_supported(self) -> None:
         ok, reason = classify_entry(
             "mbr_4stemxl1_aname",

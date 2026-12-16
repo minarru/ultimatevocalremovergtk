@@ -29,6 +29,8 @@ FLAT_TO_PATH: dict[str, tuple[str, str]] = {
     "lastDir": ("process", "last_dir"),
     "model_sample_mode": ("process", "sample_mode"),
     "model_sample_mode_duration": ("process", "sample_mode_duration"),
+    "model_sample_starts": ("process", "sample_starts"),
+    "model_sample_lengths": ("process", "sample_lengths"),
     "long_file_chunk_seconds": ("process", "long_file_chunk_seconds"),
     "long_file_chunk_overlap_seconds": ("process", "long_file_chunk_overlap_seconds"),
     "semitone_shift": ("process", "semitone_shift"),
@@ -155,6 +157,7 @@ FLAT_TO_PATH: dict[str, tuple[str, str]] = {
     "notify_process_failed": ("ui", "notify_process_failed"),
     "confirm_processing_plan": ("ui", "confirm_processing_plan"),
     "auto_expand_log": ("ui", "auto_expand_log"),
+    "listening_in_window": ("ui", "listening_in_window"),
     "notify_download_complete": ("ui", "notify_download_complete"),
     "notify_download_failed": ("ui", "notify_download_failed"),
 }

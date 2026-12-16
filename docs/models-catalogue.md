@@ -1,6 +1,6 @@
 # UVR Model Catalogue (TRvlvr + Politrees + extras + mvsepless)
 
-Generated: 2026-09-23 18:32 UTC by `scripts/generate_models_catalogue.py`.
+Generated: 2026-12-16 11:42 UTC by `scripts/generate_models_catalogue.py`.
 
 Regenerate after catalogue updates:
 
@@ -32,13 +32,13 @@ The GUI should show **Vocals** / **Instrumental** for 2-stem yaml pairs, not Dem
 - Source stale: none
 - Source failed: none
 - Source upstream live: True
-- Cache community: 22h old
-- Cache yaml: 22h old
+- Cache community: 0m old
+- Cache yaml: 0m old
 
 ## Summary
 
-- Total catalogue entries: **410**
-- Entries with resolved metadata: **410**
+- Total catalogue entries: **412**
+- Entries with resolved metadata: **412**
 - Unknown intent remaining: **2**
 - Flagged mismatches: **0**
 - Unsupported mvsepless entries (omitted): **0**
@@ -96,6 +96,7 @@ The GUI should show **Vocals** / **Instrumental** for 2-stem yaml pairs, not Dem
 | MDX-Net | BandSplit Roformer — Bowed Strings · Gilliaaan | specialty_stem | Bowed Strings, Bowed Strings Removed | two_stem | strings | — |
 | MDX-Net | BandSplit Roformer — Bowed Strings v2 · Gilliaaan | specialty_stem | Bowed Strings, Bowed Strings Removed | two_stem | strings | — |
 | MDX-Net | BandSplit Roformer — DeEffect · Gilliaaan | special_fx | Effects Removed (+ Effects complement) | vocal_target | vocals | — |
+| MDX-Net | BandSplit Roformer — Delimit · Becruily | special_fx | Limiting Removed (+ Limiting complement) | single_target:Delimit | Delimit | — |
 | MDX-Net | BandSplit Roformer — DeReverb (SDR 22.50) · Anvuew | special_fx | Reverb Removed (+ Reverb complement) | special_fx_target:noreverb | noreverb | — |
 | MDX-Net | BandSplit Roformer — DeReverb 256-8 · Anvuew | special_fx | Reverb Removed (+ Reverb complement) | special_fx_target:noreverb | noreverb | — |
 | MDX-Net | BandSplit Roformer — DeReverb Room · Anvuew | special_fx | Reverb Removed (+ Reverb complement) | special_fx_target:noreverb | noreverb | — |
@@ -289,6 +290,7 @@ The GUI should show **Vocals** / **Instrumental** for 2-stem yaml pairs, not Dem
 | MDX-Net | MelBand Roformer — Instrumental v1+ · Unwa | instrumental | Instrumental / Vocals | instrumental_target_other_yaml | other | — |
 | MDX-Net | MelBand Roformer — Invert Clean · Becruily | vocals | Vocals / Instrumental | vocal_target | Vocals | — |
 | MDX-Net | MelBand Roformer — Karaoke 25-02-2025 · GaboxR67 | karaoke | Instrumental with Backing Vocals / Lead Vocals | karaoke_unknown_primary | karaoke | — |
+| MDX-Net | MelBand Roformer — Karaoke Invert Fullness 30-11-2026 · GaboxR67 | karaoke | Instrumental with Backing Vocals / Lead Vocals | karaoke_instrumental_primary | other | — |
 | MDX-Net | MelBand Roformer — Karaoke Small · GaboxR67 & Aufr33 | karaoke | Instrumental with Backing Vocals / Lead Vocals | karaoke_vocal_primary | Vocals | — |
 | MDX-Net | MelBand Roformer — Karaoke v1 · Gilliaaan | karaoke | Instrumental with Backing Vocals, Lead Vocals | karaoke_vocal_primary | lead | — |
 | MDX-Net | MelBand Roformer — Karaoke v2 · GaboxR67 | karaoke | Instrumental with Backing Vocals / Lead Vocals | karaoke_vocal_primary | Vocals | — |
@@ -484,6 +486,7 @@ Roformer karaoke yamls typically target **vocals** (lead) with instrumental comp
 | MDX-Net — UVR Karaoke | Vocals | yes | Instrumental with Backing Vocals, Lead Vocals |
 | MDX-Net — UVR Karaoke 2 | Instrumental | yes | Instrumental with Backing Vocals, Lead Vocals |
 | MelBand Roformer — Karaoke 25-02-2025 · GaboxR67 | karaoke | yes | Instrumental with Backing Vocals / Lead Vocals |
+| MelBand Roformer — Karaoke Invert Fullness 30-11-2026 · GaboxR67 | other | yes | Instrumental with Backing Vocals / Lead Vocals |
 | MelBand Roformer — Karaoke Small · GaboxR67 & Aufr33 | Vocals | yes | Instrumental with Backing Vocals / Lead Vocals |
 | MelBand Roformer — Karaoke v1 · Gilliaaan | lead | yes | Instrumental with Backing Vocals, Lead Vocals |
 | MelBand Roformer — Karaoke v2 · GaboxR67 | Vocals | yes | Instrumental with Backing Vocals / Lead Vocals |
@@ -1095,6 +1098,21 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 - **Save stems UI:** UI: Effects Removed / Effects
 - **Metadata:** bundled_yaml:bs_deeffect_gilliaaan_config.yaml
 - **Note:** Name intent corrected from metadata (vocals)
+
+### BandSplit Roformer — Delimit · Becruily
+
+- **Source:** mvsepless
+- **Weight:** `bs_delimit_becruily.ckpt`
+- **Config:** `bs_delimit_becruily_config.yaml`
+- **Architecture:** BS Roformer
+- **Name intent:** special_fx
+- **Backend focus:** single_target:Delimit
+- **Primary stem (backend):** `Delimit`
+- **Instruments:** Delimit, Other
+- **Target instrument:** `Delimit`
+- **Best result:** Limiting Removed (+ Limiting complement)
+- **Save stems UI:** UI: Limiting Removed / Limiting
+- **Metadata:** bundled_yaml:bs_delimit_becruily_config.yaml
 
 ### BandSplit Roformer — DeReverb (SDR 22.50) · Anvuew
 
@@ -3936,6 +3954,22 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 - **Best result:** Instrumental with Backing Vocals / Lead Vocals
 - **Save stems UI:** UI: Instrumental with Backing Vocals / Lead Vocals
 - **Metadata:** bundled_yaml:mbr_karaoke25022025_gabox_config.yaml
+
+### MelBand Roformer — Karaoke Invert Fullness 30-11-2026 · GaboxR67
+
+- **Source:** mvsepless
+- **Weight:** `mbr_karaoke30112026_gabox.ckpt`
+- **Config:** `mbr_karaoke30112026_gabox_config.yaml`
+- **Architecture:** Mel-Band Roformer
+- **Name intent:** karaoke
+- **Backend focus:** karaoke_instrumental_primary
+- **Primary stem (backend):** `other`
+- **Instruments:** other, vocals
+- **Target instrument:** `other`
+- **Karaoke model:** yes
+- **Best result:** Instrumental with Backing Vocals / Lead Vocals
+- **Save stems UI:** UI: Instrumental with Backing Vocals / Lead Vocals
+- **Metadata:** bundled_yaml:mbr_karaoke30112026_gabox_config.yaml
 
 ### MelBand Roformer — Karaoke Small · GaboxR67 & Aufr33
 
