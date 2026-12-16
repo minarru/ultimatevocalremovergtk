@@ -86,6 +86,7 @@ mdx:bs_bass_xlancer
 mdx:bs_bowed_str2_gilliaaan
 mdx:bs_bowed_str_gilliaaan
 mdx:bs_deeffect_gilliaaan
+mdx:bs_delimit_becruily
 mdx:bs_dereverb_2250_anvuew
 mdx:bs_deverb_256_8_anvuew
 mdx:bs_deverb_room_anvuew
@@ -256,6 +257,7 @@ mdx:mbr_invert_clean_becruily
 mdx:mbr_karaoke1_gilliaaan
 mdx:mbr_karaoke25022025_gabox
 mdx:mbr_karaoke2_gabox
+mdx:mbr_karaoke30112026_gabox
 mdx:mbr_karaoke_small_gabox_aufr33
 mdx:mbr_kimft3_prev_unwa
 mdx:mbr_lead_rhythm_guitar_listra92

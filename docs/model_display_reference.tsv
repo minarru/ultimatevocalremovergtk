@@ -44,9 +44,10 @@ MDX-Net	BS Roformer	mvsepless		BS Roformer Bass by Xlance	mdx:bs_bass_xlancer	Ba
 MDX-Net	BS Roformer	mvsepless		BS Roformer Bowed Strings v2 by Gilliaaan	mdx:bs_bowed_str2_gilliaaan	BandSplit Roformer — Bowed Strings v2 · Gilliaaan	bs_bowed_str2_gilliaaan.ckpt			clean
 MDX-Net	BS Roformer	mvsepless		BS Roformer Bowed Strings by Gilliaaan	mdx:bs_bowed_str_gilliaaan	BandSplit Roformer — Bowed Strings · Gilliaaan	bs_bowed_str_gilliaaan.ckpt			clean
 MDX-Net	BS Roformer	mvsepless		BS Roformer DeEffect by Gilliaaan	mdx:bs_deeffect_gilliaaan	BandSplit Roformer — DeEffect · Gilliaaan	bs_deeffect_gilliaaan.ckpt			clean
+MDX-Net	BS Roformer	mvsepless		BS Roformer Delimit by Becruily	mdx:bs_delimit_becruily	BandSplit Roformer — Delimit · Becruily	bs_delimit_becruily.ckpt			clean
 MDX-Net	BS Roformer	mvsepless		BS Roformer Deverb (sdr 22.50) by Anvuew	mdx:bs_dereverb_2250_anvuew	BandSplit Roformer — DeReverb (SDR 22.50) · Anvuew	bs_dereverb_2250_anvuew.ckpt			clean
 MDX-Net	BS Roformer	mvsepless		BS Roformer Deverb 256-8 by Anvuew	mdx:bs_deverb_256_8_anvuew	BandSplit Roformer — DeReverb 256-8 · Anvuew	bs_deverb_256_8_anvuew.ckpt			clean
-MDX-Net	BS Roformer	mvsepless		BS Roformer Deverb Roon by Anvuew	mdx:bs_deverb_room_anvuew	BandSplit Roformer — DeReverb Room · Anvuew	bs_deverb_room_anvuew.ckpt			clean
+MDX-Net	BS Roformer	mvsepless		BS Roformer Deverb Room by Anvuew	mdx:bs_deverb_room_anvuew	BandSplit Roformer — DeReverb Room · Anvuew	bs_deverb_room_anvuew.ckpt			clean
 MDX-Net	BS Roformer	mvsepless		BS Roformer Drums Duality by Gilliaaan	mdx:bs_drums_gilliaaan	BandSplit Roformer — Drums Duality · Gilliaaan	bs_drums_gilliaaan.ckpt			clean
 MDX-Net	BS Roformer	mvsepless		BS Roformer Drums Experimental by BeatLoo Labs	mdx:bs_drums_beatloo_labs	BandSplit Roformer — Drums Experimental · BeatLoo Labs	bs_drums_beatloo_labs.ckpt			clean
 MDX-Net	BS Roformer	mvsepless		BS Roformer Drums v1 by Xlance	mdx:bs_drums_xlancer	BandSplit Roformer — Drums v1 · Xlance	bs_drums_xlancer.ckpt			clean
@@ -133,7 +134,7 @@ MDX-Net	BS Roformer	mvsepless		BS Roformer Percussion v1 by Xlance	mdx:bs_perc_x
 MDX-Net	BS Roformer	mvsepless		BS Roformer Percussion v2 by Xlance	mdx:bs_perc2_xlancer	BandSplit Roformer — Percussion v2 · Xlance	bs_perc2_xlancer.ckpt			clean
 MDX-Net	BS Roformer	mvsepless		BS Roformer Resurrection v2 (Quality Test) by Unwa	mdx:bs_resurrection2_quality_test_unwa	BandSplit Roformer — Resurrection v2 (Quality Test) · Unwa	bs_resurrection2_quality_test_unwa.ckpt			clean
 MDX-Net	BS Roformer	mvsepless		BS Siamese Roformer Vocals by Unwa	mdx:bs_siamese_vocals_unwa	BandSplit Roformer — Siamese Vocals · Unwa	bs_siamese_vocals_unwa.ckpt			clean
-MDX-Net	BS Roformer	mvsepless		BS Roformer SppechSep by AliceN	mdx:bs_speech_alicen	BandSplit Roformer — SpeechSep · AliceN	bs_speech_alicen.ckpt			clean
+MDX-Net	BS Roformer	mvsepless		BS Roformer SpeechSep by AliceN	mdx:bs_speech_alicen	BandSplit Roformer — SpeechSep · AliceN	bs_speech_alicen.ckpt			clean
 MDX-Net	MDX23C	mvsepless		BS Roformer SW	mdx:bs_6stem	BandSplit Roformer — SW	bs_6stem.ckpt			clean
 MDX-Net	BS Roformer	mvsepless		BS Roformer Synth v1 by Xlance	mdx:bs_syn_xlancer	BandSplit Roformer — Synth v1 · Xlance	bs_syn_xlancer.ckpt			clean
 MDX-Net	BS Roformer	mvsepless		BS Roformer Synth v2 by Xlance	mdx:bs_syn2_xlancer	BandSplit Roformer — Synth v2 · Xlance	bs_syn2_xlancer.ckpt			clean
@@ -186,6 +187,7 @@ MDX-Net	Mel-Band Roformer	mvsepless		Mel-Band Roformer Instrumental v1+ by Unwa	
 MDX-Net	Mel-Band Roformer	mvsepless		Mel-Band Roformer Inst VFX by neoculture	mdx:mbr_neo_inst_vfx	MelBand Roformer — Instrumental VFX · neoculture	mbr_neo_inst_vfx.ckpt			clean
 MDX-Net	Mel-Band Roformer	mvsepless		Mel-Band Roformer Invert Clean by Becruily	mdx:mbr_invert_clean_becruily	MelBand Roformer — Invert Clean · Becruily	mbr_invert_clean_becruily.ckpt			clean
 MDX-Net	Mel-Band Roformer	mvsepless		Mel-Band Roformer Karaoke 25-02-2025 by GaboxR67	mdx:mbr_karaoke25022025_gabox	MelBand Roformer — Karaoke 25-02-2025 · GaboxR67	mbr_karaoke25022025_gabox.ckpt			clean
+MDX-Net	Mel-Band Roformer	mvsepless		Mel-Band Roformer Karaoke Invert Fullness 30-11-2026 by GaboxR67	mdx:mbr_karaoke30112026_gabox	MelBand Roformer — Karaoke Invert Fullness 30-11-2026 · GaboxR67	mbr_karaoke30112026_gabox.ckpt			clean
 MDX-Net	Mel-Band Roformer	mvsepless		Mel-Band Roformer Karaoke Small by GaboxR67 & Aufr33	mdx:mbr_karaoke_small_gabox_aufr33	MelBand Roformer — Karaoke Small · GaboxR67 & Aufr33	mbr_karaoke_small_gabox_aufr33.ckpt			clean
 MDX-Net	Mel-Band Roformer	mvsepless		Mel-Band Roformer Karaoke v1 (finetune of Mid-Side/Center-Wide v3 model) by Gilliaaan	mdx:mbr_karaoke1_gilliaaan	MelBand Roformer — Karaoke v1 · Gilliaaan	mbr_karaoke1_gilliaaan.ckpt			clean
 MDX-Net	Mel-Band Roformer	mvsepless		Mel-Band Roformer Karaoke v2 by GaboxR67	mdx:mbr_karaoke2_gabox	MelBand Roformer — Karaoke v2 · GaboxR67	mbr_karaoke2_gabox.ckpt			clean

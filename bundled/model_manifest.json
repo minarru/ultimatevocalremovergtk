@@ -3761,6 +3761,54 @@
         "review_note": "Reviewed 2026-09-13; catalogue_id=mdx:bs_deeffect_gilliaaan; source=mvsepless; metadata_source=bundled_yaml:bs_deeffect_gilliaaan_config.yaml; backend_primary=vocals; upstream_revision=030a01aa951b3908ed6b01b2e507c17953300c2d; checkpoint_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_deeffect_gilliaaan.ckpt?download=true; config_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_deeffect_gilliaaan_config.yaml?download=true; config_sha256=1fef5aada1fc9a5aade296b81c4b64b0463dd335de1b21982b6b275b3821a6ba; native_signature=vocals; backend_target=vocals; reviewed_contexts=full_mix; one-second synthetic forward pass finite; checkpoint state_dict keys match; no ignored config keys. Catalogue category Effects and DeEffect name establish generic effects-removal intent; vocals is the backend key, not evidence of a vocal/instrumental separator. No specific effect type or vocal-only context is asserted."
       }
     },
+    "mdx:bs_delimit_becruily": {
+      "catalogue_evidence": {
+        "catalogue_label": "BS Roformer Delimit by Becruily",
+        "config_yaml": "bs_delimit_becruily_config.yaml",
+        "metadata_source": "bundled_yaml:bs_delimit_becruily_config.yaml",
+        "primary_artifact": "bs_delimit_becruily.ckpt",
+        "source": "mvsepless"
+      },
+      "config_evidence": {
+        "bs_delimit_becruily_config.yaml": {
+          "content_sha256": "2079f6e6a61c9bd442c9802e1cc17c4d6ffd6fa90f9e44da8930b884da2c576b",
+          "sources": [
+            "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_delimit_becruily_config.yaml?download=true"
+          ],
+          "target_instrument": "Delimit",
+          "training_instruments": [
+            "Delimit",
+            "Other"
+          ]
+        }
+      },
+      "display_alias": "BandSplit Roformer \u2014 Delimit \u00b7 Becruily",
+      "lifecycle": "current",
+      "stem_semantics": {
+        "contexts": {
+          "full_mix": {
+            "logical_primary": "effect.limiting.removed",
+            "outputs": [
+              {
+                "native": "Delimit",
+                "role": "effect.limiting.removed"
+              },
+              {
+                "complement_of": "effect.limiting.removed",
+                "native": null,
+                "production": "derived",
+                "role": "effect.limiting"
+              }
+            ]
+          }
+        },
+        "intent": "special_fx",
+        "native_signature": [
+          "Delimit"
+        ],
+        "review_note": "Reviewed 2026-12-16; catalogue_id=mdx:bs_delimit_becruily; source=mvsepless; metadata_source=bundled_yaml:bs_delimit_becruily_config.yaml; backend_primary=Delimit; upstream_revision=426e5313ae90bec5840bbe9930217dee1235e36b; checkpoint_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_delimit_becruily.ckpt?download=true; config_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_delimit_becruily_config.yaml?download=true; config_sha256=2079f6e6a61c9bd442c9802e1cc17c4d6ffd6fa90f9e44da8930b884da2c576b; native_signature=Delimit; backend_target=Delimit; reviewed_contexts=full_mix; one-second synthetic forward pass finite; checkpoint state_dict keys match; no ignored config keys. Catalogue category De-limiter and Delimit name establish limiting/loudness-compression removal: the native Delimit output is the de-limited mix and the derived complement is the removed limiting; training Other is never emitted natively (num_stems=1)."
+      }
+    },
     "mdx:bs_dereverb_2250_anvuew": {
       "catalogue_evidence": {
         "catalogue_label": "BS Roformer Deverb (sdr 22.50) by Anvuew",
@@ -3865,7 +3913,7 @@
     },
     "mdx:bs_deverb_room_anvuew": {
       "catalogue_evidence": {
-        "catalogue_label": "BS Roformer Deverb Roon by Anvuew",
+        "catalogue_label": "BS Roformer Deverb Room by Anvuew",
         "config_yaml": "bs_deverb_room_anvuew_config.yaml",
         "metadata_source": "bundled_yaml:bs_deverb_room_anvuew_config.yaml",
         "primary_artifact": "bs_deverb_room_anvuew.ckpt",
@@ -8221,7 +8269,7 @@
     },
     "mdx:bs_speech_alicen": {
       "catalogue_evidence": {
-        "catalogue_label": "BS Roformer SppechSep by AliceN",
+        "catalogue_label": "BS Roformer SpeechSep by AliceN",
         "config_yaml": "bs_speech_alicen_config.yaml",
         "metadata_source": "bundled_yaml:bs_speech_alicen_config.yaml",
         "primary_artifact": "bs_speech_alicen.ckpt",
@@ -12360,6 +12408,71 @@
           "Vocals"
         ],
         "review_note": "catalogue_id=mdx:mbr_karaoke2_gabox; source=mvsepless; metadata_source=bundled_yaml:mbr_karaoke2_gabox_config.yaml; native_signature=Vocals; backend_primary=Vocals; backend_target=Vocals; reviewed_contexts=full_mix|vocal_split"
+      }
+    },
+    "mdx:mbr_karaoke30112026_gabox": {
+      "catalogue_evidence": {
+        "catalogue_label": "Mel-Band Roformer Karaoke Invert Fullness 30-11-2026 by GaboxR67",
+        "config_yaml": "mbr_karaoke30112026_gabox_config.yaml",
+        "metadata_source": "bundled_yaml:mbr_karaoke30112026_gabox_config.yaml",
+        "primary_artifact": "mbr_karaoke30112026_gabox.ckpt",
+        "source": "mvsepless"
+      },
+      "config_evidence": {
+        "mbr_karaoke30112026_gabox_config.yaml": {
+          "content_sha256": "d8a29ddec1183eef09c052d28ef0b21d0ece6d99678e8de2438dddd9246610b7",
+          "sources": [
+            "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke30112026_gabox_config.yaml?download=true"
+          ],
+          "target_instrument": "other",
+          "training_instruments": [
+            "other",
+            "vocals"
+          ]
+        }
+      },
+      "display_alias": "MelBand Roformer \u2014 Karaoke Invert Fullness 30-11-2026 \u00b7 GaboxR67",
+      "lifecycle": "current",
+      "stem_semantics": {
+        "contexts": {
+          "full_mix": {
+            "logical_primary": "mix.instrumental_with_backing_vocals",
+            "logical_secondary": "vocal.lead",
+            "outputs": [
+              {
+                "complement_of": "mix.instrumental_with_backing_vocals",
+                "native": null,
+                "production": "derived",
+                "role": "vocal.lead"
+              },
+              {
+                "native": "other",
+                "role": "mix.instrumental_with_backing_vocals"
+              }
+            ]
+          },
+          "vocal_split": {
+            "logical_primary": "vocal.backing",
+            "logical_secondary": "vocal.lead",
+            "outputs": [
+              {
+                "complement_of": "vocal.backing",
+                "native": null,
+                "production": "derived",
+                "role": "vocal.lead"
+              },
+              {
+                "native": "other",
+                "role": "vocal.backing"
+              }
+            ]
+          }
+        },
+        "intent": "karaoke",
+        "native_signature": [
+          "other"
+        ],
+        "review_note": "Reviewed 2026-12-16; catalogue_id=mdx:mbr_karaoke30112026_gabox; source=mvsepless; metadata_source=bundled_yaml:mbr_karaoke30112026_gabox_config.yaml; backend_primary=other; upstream_revision=426e5313ae90bec5840bbe9930217dee1235e36b; checkpoint_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke30112026_gabox.ckpt?download=true; config_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke30112026_gabox_config.yaml?download=true; config_sha256=d8a29ddec1183eef09c052d28ef0b21d0ece6d99678e8de2438dddd9246610b7; native_signature=other; backend_target=other; reviewed_contexts=full_mix|vocal_split; one-second synthetic forward pass finite; checkpoint state_dict keys match; no ignored config keys. Karaoke Invert naming and category Karaoke match the reviewed bs_karaoke_inv_gabox route: native other is the instrumental kept with backing vocals, and lead vocals are its derived complement."
       }
     },
     "mdx:mbr_karaoke_fusion2_aggr_gonzaluigi": {
@@ -19552,6 +19665,17 @@
       "family": "effect",
       "filename_tag": "Effects_Removed",
       "removed_of": "effect.effects"
+    },
+    "effect.limiting": {
+      "display": "Limiting",
+      "family": "effect",
+      "filename_tag": "Limiting"
+    },
+    "effect.limiting.removed": {
+      "display": "Limiting Removed",
+      "family": "effect",
+      "filename_tag": "Limiting_Removed",
+      "removed_of": "effect.limiting"
     },
     "effect.noise": {
       "display": "Noise",
