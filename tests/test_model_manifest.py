@@ -693,14 +693,14 @@ class ModelManifestTests(unittest.TestCase):
 
 
 class CurrentCatalogueManifestTests(unittest.TestCase):
-    def test_reviewed_current_snapshot_is_exactly_410_sorted_unique_ids(self) -> None:
+    def test_reviewed_current_snapshot_is_exactly_412_sorted_unique_ids(self) -> None:
         """The expected Download Center membership is an explicit reviewed fixture."""
         from core.model_manifest import load_model_manifest
 
         expected_ids = _CURRENT_MODEL_IDS_FIXTURE.read_text(encoding="utf-8").splitlines()
-        self.assertEqual(len(expected_ids), 410)
+        self.assertEqual(len(expected_ids), 412)
         self.assertEqual(expected_ids, sorted(expected_ids))
-        self.assertEqual(len(set(expected_ids)), 410)
+        self.assertEqual(len(set(expected_ids)), 412)
 
         registry = load_model_manifest()
         current_ids = {

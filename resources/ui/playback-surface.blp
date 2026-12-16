@@ -1,0 +1,172 @@
+using Gtk 4.0;
+using Adw 1;
+
+Adw.Dialog dialog {
+  content-width: 600;
+  width-request: 360;
+  height-request: 294;
+
+  child: Adw.ToolbarView toolbar {
+    [top]
+    Adw.HeaderBar header {
+      // The surface's own buttons; a tool's pack_end widgets go after this box.
+      [end]
+      Gtk.Box end_box {
+        spacing: 6;
+
+        Gtk.MenuButton {
+          icon-name: "input-keyboard-symbolic";
+          tooltip-text: "Keyboard shortcuts";
+
+          accessibility {
+            label: "Keyboard shortcuts";
+          }
+
+          popover: Gtk.Popover {
+            child: Gtk.Grid {
+              row-spacing: 8;
+              column-spacing: 12;
+              margin-top: 6;
+              margin-bottom: 6;
+              margin-start: 6;
+              margin-end: 6;
+
+              Gtk.Label {
+                label: "Space";
+                halign: end;
+
+                layout {
+                  column: 0;
+                  row: 0;
+                }
+
+                styles [
+                  "uvr-keycap",
+                ]
+              }
+
+              Gtk.Label {
+                label: "Play or pause";
+                xalign: 0;
+
+                layout {
+                  column: 1;
+                  row: 0;
+                }
+              }
+
+              Gtk.Label track_keys_key {
+                label: "1 – 9";
+                halign: end;
+
+                layout {
+                  column: 0;
+                  row: 1;
+                }
+
+                styles [
+                  "uvr-keycap",
+                ]
+              }
+
+              Gtk.Label track_keys_label {
+                label: "Switch track";
+                xalign: 0;
+
+                layout {
+                  column: 1;
+                  row: 1;
+                }
+              }
+
+              Gtk.Label {
+                label: "← →";
+                halign: end;
+
+                layout {
+                  column: 0;
+                  row: 2;
+                }
+
+                styles [
+                  "uvr-keycap",
+                ]
+              }
+
+              Gtk.Label {
+                label: "Back or forward 5 s";
+                xalign: 0;
+
+                layout {
+                  column: 1;
+                  row: 2;
+                }
+              }
+
+              Gtk.Label range_keys_key {
+                label: "Shift ← →";
+                halign: end;
+                visible: false;
+
+                layout {
+                  column: 0;
+                  row: 3;
+                }
+
+                styles [
+                  "uvr-keycap",
+                ]
+              }
+
+              Gtk.Label range_keys_label {
+                label: "Move range 1 s";
+                xalign: 0;
+                visible: false;
+
+                layout {
+                  column: 1;
+                  row: 3;
+                }
+              }
+
+              Gtk.Label length_keys_key {
+                label: "Shift ↑ ↓";
+                halign: end;
+                visible: false;
+
+                layout {
+                  column: 0;
+                  row: 4;
+                }
+
+                styles [
+                  "uvr-keycap",
+                ]
+              }
+
+              Gtk.Label length_keys_label {
+                label: "Lengthen or shorten range 1 s";
+                xalign: 0;
+                visible: false;
+
+                layout {
+                  column: 1;
+                  row: 4;
+                }
+              }
+            };
+          };
+        }
+
+        Gtk.Button popout_button {
+          icon-name: "uvr-pop-out-symbolic";
+          tooltip-text: "Open in new window";
+
+          accessibility {
+            label: "Open in new window";
+          }
+        }
+      }
+    }
+  };
+}

@@ -55,7 +55,8 @@ _COMPLEMENT_ONLY_NAMES = frozenset({"drum-bass", "no bass", "no drums", "no othe
 # Content dedupe then retires mvsepless's mdx23c_mid_side_wesleyr36 rehost,
 # the only source of the lowercase "difference"/"similarity" spellings; the
 # kept Politrees copy spells them "Difference"/"Similarity".
-_PINNED_EVIDENCE_COUNTS = (154, 124, 92)
+# December mvsepless review adds the distinct native spelling "Delimit".
+_PINNED_EVIDENCE_COUNTS = (155, 125, 93)
 
 
 _REVIEWED_VOCAL_SPLIT_IDS = frozenset(

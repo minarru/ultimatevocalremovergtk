@@ -72,6 +72,8 @@ models/MDX_Net_Models/model_data/mdx_c_configs/*
 !models/MDX_Net_Models/model_data/mdx_c_configs/mbr_karaoke1_gilliaaan_config.yaml
 !models/MDX_Net_Models/model_data/mdx_c_configs/mbr_mid_side3_gilliaaan_config.yaml
 !models/MDX_Net_Models/model_data/mdx_c_configs/mbr_xeno3_config.yaml
+!models/MDX_Net_Models/model_data/mdx_c_configs/bs_delimit_becruily_config.yaml
+!models/MDX_Net_Models/model_data/mdx_c_configs/mbr_karaoke30112026_gabox_config.yaml
 !models/VR_Models/
 models/VR_Models/*
 !models/VR_Models/model_data/

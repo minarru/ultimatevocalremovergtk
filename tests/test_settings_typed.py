@@ -4,7 +4,7 @@ import tempfile
 import unittest
 
 from core.settings import SETTINGS_SCHEMA_VERSION, Settings
-from core.settings.coerce import coerce_field
+from core.settings.coerce import coerce_field, coerce_json_dict
 from core.types import SaveFormat, Stem
 from core.types.settings_enums import FlacBitDepth, OpusBitrate
 
@@ -27,6 +27,49 @@ class TypedSettingsTests(unittest.TestCase):
         restored = Settings.from_json_dict(json.loads(json.dumps(settings.to_json_dict())))
         self.assertTrue(restored.ui.auto_expand_log)
         self.assertFalse(coerce_field("ui", "auto_expand_log", "false"))
+
+    def test_listening_window_defaults_off_and_round_trips(self):
+        settings = Settings.from_json_dict({"ui": {}})
+        self.assertFalse(settings.ui.listening_in_window)
+        settings.ui.listening_in_window = True
+        restored = Settings.from_json_dict(json.loads(json.dumps(settings.to_json_dict())))
+        self.assertTrue(restored.ui.listening_in_window)
+        self.assertFalse(coerce_field("ui", "listening_in_window", "false"))
+
+    def test_stale_compare_window_key_is_dropped(self):
+        settings = Settings.from_json_dict(coerce_json_dict({"ui": {"compare_in_window": True}}))
+        self.assertFalse(settings.ui.listening_in_window)
+        self.assertNotIn("compare_in_window", settings.to_json_dict()["ui"])
+
+    def test_sample_starts_default_empty_and_round_trip(self):
+        settings = Settings.from_json_dict({"process": {}})
+        self.assertEqual(settings.process.sample_starts, {})
+        settings.process.sample_starts = {"/in/a.wav": 75.0}
+        restored = Settings.from_json_dict(json.loads(json.dumps(settings.to_json_dict())))
+        self.assertEqual(restored.process.sample_starts, {"/in/a.wav": 75.0})
+
+    def test_sample_starts_coercion_drops_invalid_entries(self):
+        raw = {
+            "/a.wav": 75,
+            "/b.wav": -1,
+            "/c.wav": "x",
+            "/d.wav": float("nan"),
+            3: 1.0,
+            "/e.wav": 0,
+        }
+        self.assertEqual(coerce_field("process", "sample_starts", raw), {"/a.wav": 75.0})
+        self.assertEqual(coerce_field("process", "sample_starts", "oops"), {})
+
+    def test_sample_lengths_round_trip_and_coerce_like_starts(self):
+        settings = Settings.from_json_dict({"process": {}})
+        self.assertEqual(settings.process.sample_lengths, {})
+        settings.process.sample_lengths = {"/in/a.wav": 45.0}
+        restored = Settings.from_json_dict(json.loads(json.dumps(settings.to_json_dict())))
+        self.assertEqual(restored.process.sample_lengths, {"/in/a.wav": 45.0})
+        raw = {"/a.wav": 45, "/b.wav": 0, "/c.wav": "x"}
+        self.assertEqual(coerce_field("process", "sample_lengths", raw), {"/a.wav": 45.0})
+        flat = Settings.from_flat({"model_sample_lengths": {"/a.wav": 12}})
+        self.assertEqual(flat.process.sample_lengths, {"/a.wav": 12.0})
 
     def test_export_defaults_to_flac_16bit(self):
         settings = Settings.defaults()
