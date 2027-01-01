@@ -8,15 +8,15 @@
 @define-color view_fg_color #cdd3ce;
 @define-color headerbar_bg_color #0e0e0f;
 @define-color headerbar_fg_color #f6f6f7;
-@define-color headerbar_border_color RGB(255 255 255 / 8%);
+@define-color headerbar_border_color rgba(255, 255, 255, 0.08);
 @define-color card_bg_color #141a1c;
 @define-color card_fg_color #f6f6f7;
 @define-color dialog_bg_color #101416;
 @define-color dialog_fg_color #f6f6f7;
 @define-color popover_bg_color #161c1e;
 @define-color popover_fg_color #f6f6f7;
-@define-color shade_color RGB(0 0 0 / 36%);
-@define-color borders RGB(134 134 135 / 36%);
+@define-color shade_color rgba(0, 0, 0, 0.36);
+@define-color borders rgba(134, 134, 135, 0.36);
 
 :root {
   --accent-bg-color: #13849f;
