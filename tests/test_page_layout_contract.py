@@ -14,6 +14,11 @@ from typing import Any
 from tests.gtk_layout_helpers import iter_descendants
 from tests.test_row_slot import _order
 
+#: Wide enough for two columns at their maximum width, so a wider window lays
+#: out the same. GTK caps windows to the monitor, and Xvfb 26 reports 1280 px
+#: whatever ``-screen`` asks for, so this leaves room for window decorations.
+_WIDE_WINDOW_WIDTH = 1200
+
 
 def column_titles(column: Any) -> list[str]:
     """Titles of ``column``'s direct children, in display order."""
@@ -260,7 +265,7 @@ class EnsembleLayoutTests(unittest.TestCase):
         page = self._page()
         window = page.window
         self.addCleanup(window.set_visible, False)
-        resize_window(window, 1280, 900)
+        resize_window(window, _WIDE_WINDOW_WIDTH, 900)
         window.content_stack.set_visible_child_name("ensemble")
         # Named presets hide the algorithm rows. Descriptions sit beside the
         # values only while Custom leaves those rows open.
@@ -279,15 +284,24 @@ class EnsembleLayoutTests(unittest.TestCase):
                 context.iteration(False)
                 time.sleep(0.005)
 
+        def assert_value_whole() -> None:
+            settle()
+            value = find(find(row, Gtk.ListView), Gtk.Label)
+            self.assertGreater(row.get_width(), 0)
+            natural = value.measure(Gtk.Orientation.HORIZONTAL, -1)[1]
+            self.assertGreaterEqual(value.get_width(), natural, value.get_label())
+
         for algorithm in ENSEMBLE_ALGORITHMS:
             with self.subTest(algorithm=algorithm):
                 set_combo_value(row, algorithm)
                 page._apply_algorithm_row_presentation()
-                settle()
-                value = find(find(row, Gtk.ListView), Gtk.Label)
-                self.assertGreater(row.get_width(), 0)
-                natural = value.measure(Gtk.Orientation.HORIZONTAL, -1)[1]
-                self.assertGreaterEqual(value.get_width(), natural, value.get_label())
+                assert_value_whole()
+        # Today's descriptions are too short to squeeze even an ellipsizing
+        # value at this row width, so longer ones have to exercise the rule.
+        for length in (85, 95, 105):
+            with self.subTest(description_length=length):
+                row.set_subtitle(("word " * length)[:length])
+                assert_value_whole()
 
 
 #: Each tool's settings holder group in ``audio-tools-page.blp`` (Matchering has none).
@@ -424,7 +438,7 @@ class AudioToolsLayoutTests(unittest.TestCase):
         window = self._window()
         page = window._audio_tools_page
         self.addCleanup(window.set_visible, False)
-        resize_window(window, 1280, 900)
+        resize_window(window, _WIDE_WINDOW_WIDTH, 900)
         window.content_stack.set_visible_child_name("audio_tools")
 
         def settle() -> None:

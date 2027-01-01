@@ -298,6 +298,8 @@ Choose one display flow for a run; they are deliberately non-overlapping.
    640×480 and constrain the wide-window layout tests. Tests requiring an exact
    content width use `tests.gtk_layout_helpers.resize_window`, which accounts
    for X11 client-side decoration extents without changing the asserted width.
+   Keep those widths at 1200 px or less: GTK caps windows to the monitor, which
+   Xvfb 26 reports as 1280×1024 whatever `-screen` requests.
    Xvfb is an X11 virtual display, not a Wayland dependency.
 3. **Host-realistic manual UI testing:** use the active host Wayland session
    with the repository venv or `./uvr`. Do not inject private-display
