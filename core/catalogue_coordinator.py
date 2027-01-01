@@ -105,8 +105,8 @@ class CatalogueSnapshot:
     report: RefreshReport | None = None
     checkpoint_yaml_url_index: Mapping[tuple[str, str], str] = field(default_factory=dict)
     #: ``family -> {checkpoint filename -> kept selection}`` for rows dropped by
-    #: deduplication on exact evidence, so an installed copy downloaded under a
-    #: retired row's filename still links to its catalogue entry.
+    #: deduplication on exact evidence or renamed upstream, so an installed copy
+    #: downloaded under a retired row's filename still links to its catalogue entry.
     checkpoint_aliases: Mapping[str, Mapping[str, str]] = field(default_factory=dict)
 
 
@@ -115,15 +115,20 @@ def _readonly_catalogue(value: Mapping[str, Any]) -> Mapping[str, Any]:
 
 
 def _checkpoint_alias_index(
-    catalogue: Mapping[str, Any], duplicates: Mapping[str, Any]
+    catalogue: Mapping[str, Any],
+    duplicates: Mapping[str, Any],
+    kept: Mapping[str, Any] | None = None,
 ) -> dict[str, str]:
     """Map each dropped duplicate's checkpoint filename to its kept selection.
 
-    A filename claimed by duplicates of different kept rows is left out.
+    With ``kept``, filenames upstream has renamed away are included too. A
+    filename claimed by duplicates of different kept rows is left out.
     """
-    from .catalog_dedupe import primary_checkpoint_name
+    from .catalog_dedupe import primary_checkpoint_name, rehosted_checkpoint_aliases
 
     targets: dict[str, set[str]] = {}
+    for name, selection in rehosted_checkpoint_aliases(catalogue, kept or {}).items():
+        targets.setdefault(name, set()).add(selection)
     for label, duplicate in duplicates.items():
         name = primary_checkpoint_name(catalogue[label])
         if name:
@@ -616,9 +621,9 @@ class CatalogueCoordinator:
         demucs_out = dedupe_download_catalogue(demucs, demucs_bags=True)
         apollo_out, apollo_duplicates = find_catalogue_duplicates(apollo, content_ids=content_ids)
         checkpoint_aliases = {
-            "vr": _checkpoint_alias_index(vr, vr_duplicates),
-            "mdx": _checkpoint_alias_index(mdx, mdx_duplicates),
-            "apollo": _checkpoint_alias_index(apollo, apollo_duplicates),
+            "vr": _checkpoint_alias_index(vr, vr_duplicates, vr_out),
+            "mdx": _checkpoint_alias_index(mdx, mdx_duplicates, mdx_out),
+            "apollo": _checkpoint_alias_index(apollo, apollo_duplicates, apollo_out),
         }
 
         existing = {**vr_out, **mdx_out, **demucs_out, **apollo_out}

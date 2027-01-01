@@ -11,6 +11,8 @@ warmed, and two catalogue regenerations could disagree about membership.
   same URL is not deduped against its old bytes.
 * ``rehosts`` — reviewed rows that copy an upstream checkpoint. Upstream rows
   carry no URL, so these collide on the upstream checkpoint *name* instead.
+  A checkpoint renamed upstream is recorded here under its old URL, so copies
+  installed under the old filename still link to the renamed row.
 * ``withdrawn`` — reviewed rows whose checkpoint is not the model their label
   names. They never list, so the correctly labelled row wins.
 

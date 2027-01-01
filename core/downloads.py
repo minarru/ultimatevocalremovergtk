@@ -738,6 +738,14 @@ class DownloadManager:
                 key = normalize_catalogue_label(label)
                 if key:
                     installed.add(key)
+        # A checkpoint upstream renamed has no row of its own left in the metadata.
+        snapshot = self.latest_snapshot
+        aliases = snapshot.checkpoint_aliases.get("mdx", {}) if snapshot is not None else {}
+        for checkpoint, selection in aliases.items():
+            if os.path.isfile(os.path.join(paths.MDX_MODELS_DIR, checkpoint)):
+                key = normalize_catalogue_label(selection)
+                if key:
+                    installed.add(key)
         return installed
 
     def available_downloads(self, model_type: str = ALL_TYPES) -> Dict[str, List[str]]:

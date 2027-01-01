@@ -1,0 +1,38 @@
+audio:
+  chunk_size: 264600
+  num_channels: 2
+  sample_rate: 44100
+  min_mean_abs: 0.000
+
+model:
+  dim: 192
+  depth: 12
+  stereo: true
+  num_stems: 3
+  time_transformer_depth: 1
+  freq_transformer_depth: 1
+  freqs_per_bands: !!python/tuple [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+    4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 24, 24, 24, 24, 48, 48, 48, 48, 96, 96, 96, 96, 128, 129]
+  dim_head: 48
+  heads: 4
+  attn_dropout: 0.0
+  ff_dropout: 0.0
+  flash_attn: true
+  dim_freqs_in: 1025
+  stft_n_fft: 2048
+  stft_hop_length: 512
+  stft_win_length: 2048
+  stft_normalized: false
+  mask_estimator_depth: 2
+  mlp_expansion_factor: 2
+
+training:
+  batch_size: 1
+  gradient_accumulation_steps: 1
+  grad_clip: 0
+  instruments: [piano, guitar, other]
+  target_instrument:
+
+inference:
+  batch_size: 4
+  num_overlap: 2

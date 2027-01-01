@@ -25,6 +25,13 @@ _RETIRED_DUPLICATE_IDS = frozenset(
     .read_text(encoding="utf-8")
     .split()
 )
+# mvsepless corrected "zftrubo" to "zfturbo" in these filenames; copies
+# installed under the old name keep their record.
+_RETIRED_RENAMED_IDS = {
+    "mdx:scnet_masked_small_4stem_zftrubo",
+    "mdx:scnet_masked_xl_ihf_4stem_zftrubo",
+    "mdx:scnet_tran_4stem_zftrubo",
+}
 _EXPECTED_DEMUCS_SIGNATURES = {
     "demucs:UVR_Demucs_Model_1": ("instrumental", "vocals"),
     "demucs:demucs": ("drums", "bass", "other", "vocals"),
@@ -698,9 +705,9 @@ class CurrentCatalogueManifestTests(unittest.TestCase):
         from core.model_manifest import load_model_manifest
 
         expected_ids = _CURRENT_MODEL_IDS_FIXTURE.read_text(encoding="utf-8").splitlines()
-        self.assertEqual(len(expected_ids), 412)
+        self.assertEqual(len(expected_ids), 415)
         self.assertEqual(expected_ids, sorted(expected_ids))
-        self.assertEqual(len(set(expected_ids)), 412)
+        self.assertEqual(len(set(expected_ids)), 415)
 
         registry = load_model_manifest()
         current_ids = {
@@ -712,6 +719,7 @@ class CurrentCatalogueManifestTests(unittest.TestCase):
         self.assertTrue(_RETIRED_BECRUILY_IDS.isdisjoint(expected_ids))
         self.assertTrue(_RETIRED_MISLABELLED_IDS.isdisjoint(expected_ids))
         self.assertTrue(_RETIRED_DUPLICATE_IDS.isdisjoint(expected_ids))
+        self.assertTrue(_RETIRED_RENAMED_IDS.isdisjoint(expected_ids))
 
     def test_invert_clean_record_pins_exact_reviewed_source_and_config_evidence(self) -> None:
         from core.model_manifest import load_model_manifest
@@ -774,7 +782,10 @@ class CurrentCatalogueManifestTests(unittest.TestCase):
                 for model_id, record in registry.models.items()
                 if record.lifecycle == "retired"
             },
-            _RETIRED_BECRUILY_IDS | _RETIRED_MISLABELLED_IDS | _RETIRED_DUPLICATE_IDS,
+            _RETIRED_BECRUILY_IDS
+            | _RETIRED_MISLABELLED_IDS
+            | _RETIRED_DUPLICATE_IDS
+            | _RETIRED_RENAMED_IDS,
         )
         for model_id, expected_display in expected_displays.items():
             with self.subTest(model_id=model_id):

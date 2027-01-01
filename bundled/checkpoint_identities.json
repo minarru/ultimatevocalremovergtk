@@ -234,6 +234,7 @@
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_other_viperx.ckpt": "a2e825a03bc908cb04dbd88eddeefbf5147dd1cf1f95cebf453d9dbfabec494b",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_perc2_xlancer.ckpt": "7329b6a27c5640149556d4f9a4232429bb5c4ef6926d7e00ac5e71e7b042a1ad",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_perc_xlancer.ckpt": "12ee577a155221cea86fe190a27409d3f67400fed4f18c5e0bfc31780ec77671",
+    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_piano_guitar_becruily.ckpt": "0d5fbd89bd8fdd0733b66df0b187e38ec376f641ef3275dbf811170fbbe3eaa2",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_pope_4stem_09072026_aname.ckpt": "e2f9a32d22ee4e2e67f247ad89b3d8d3a55c0f2df8d8c2b789218a07fbd6d448",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_pope_4stem_aname.ckpt": "a458f88d066251bbc2f732b4d435d75bef3f12b0744dc9977d88e7d56bdf7ee0",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_pope_instvoc_aname.ckpt": "65338900e26b2b3baec82e377e85a4d4296f98f7c6b984bff9ba0b077f2b837c",
@@ -355,6 +356,7 @@
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_instvoc_duality1_unwa.ckpt": "4640a59d454bf9f69d67460592ab71e7cdce3afa0c0a6f0cf4500bb4ac0b8381",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_instvoc_duality2_unwa.ckpt": "b4a69558708f2857e36ac86a0e03ed95c4e3d8b9c5b8113963987d0d7df7e20f",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_invert_clean_becruily.ckpt": "1b57697b744d958d915990216d7e32dc1139d1a77b3263ed51de9b07f5e586aa",
+    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke06122026_gabox.ckpt": "398669b0c676e7e3f719913cab429d5c1d8ddb2ca41acd402b50f361642b3cc8",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke1_gabox.ckpt": "296fd8c3b3dc9d8f7d7301405c001829bfafcb86d254af2e2e9095689da242ea",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke1_gilliaaan.ckpt": "6aee6813b27f5f27d81c9be46f17c0db34fa7194e5e57276211a76477506061f",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke25022025_gabox.ckpt": "ba8d8d71a710adcc5d4bb2b61ddbccb25bb73773ba3cb4f9e1c9190351edb586",
@@ -367,6 +369,7 @@
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke_fusion_aggr_gonzaluigi.ckpt": "a769b82198727e243ed95cecbfb14bec6e3ddf16ba7b5dc9ab3bc130bb2e88b8",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke_fusion_gonzaluigi.ckpt": "1b22f8715c73e5de48dd57230b46b6c08ddf90e45e6bd086e793330e12f3f2d0",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke_fusion_total_aggr_gonzaluigi.ckpt": "5f50f2a8ffd488bfca2ba06cc532b2b6e8da22cc4552aece851e50ccebb6bb4d",
+    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke_invert_hy_gabox_aufr33.ckpt": "a1fb801f4de8a96eb7d9ff075683312201c08994f2ecc249a6a389171ab7545b",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke_small_gabox_aufr33.ckpt": "6182fc508c0791d5a2ee4121b51f5ae9115a1bdbd209a8688b0620f4fd17fdca",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_kimft1_aname.ckpt": "696825ec20f6bc48add7443000def04bb1736c1098784be7cdf0756a140e9621",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_kimft1_unwa.ckpt": "e6bd8d333880191254a6ef6be3cb0ffa4dda9d3282e36b0cce2e88a660e00d39",
@@ -428,13 +431,13 @@
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet/scnet_mid_side_gilliaaan.ckpt": "3817f96f5e446d07c91a731f37a00f5a3638a27d583b9390bb81c6cf001971c4",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet/scnet_surround_jasper.ckpt": "af811f96d00fcb79f2298ecf05b76e810000027d60acb3c14afd0e57dc1bacc7",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet/scnet_xl_4stem_starrytong.ckpt": "fd889cc1d97619ccac59280ecc859c190cd3cc1b1557fbe3a19b1610bb67e410",
-    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet/scnet_xl_4stem_zftrubo.ckpt": "1bc0d1abb20bfdf966dcd07637bafd03e4bc13653d09ef18bc9b3e342eafe2aa",
+    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet/scnet_xl_4stem_zfturbo.ckpt": "1bc0d1abb20bfdf966dcd07637bafd03e4bc13653d09ef18bc9b3e342eafe2aa",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet/scnet_xl_ihf_4stem_zfturbo.ckpt": "ac25975f0f5704f3d1a3c3c251505b7a0f417a22eafe82773440ee4f7e14b74f",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet/scnet_xl_jazz_4stem_jorisvaneyghen.ckpt": "cdf404e0bb5ca39612bb051bbf65a962d6719acb52b86a808487c5eba142bec8",
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet_masked/scnet_masked_choirsep_exp.ckpt": "1f4982b7e6facf41a81fbf00244cd20597fbbe2939b24731fcfe417651b62a5c",
-    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet_masked/scnet_masked_small_4stem_zftrubo.ckpt": "dcd70804f21d97a63e32e246ef6a8fe32644cbae6399be857df3215b3288ece9",
-    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet_masked/scnet_masked_xl_ihf_4stem_zftrubo.ckpt": "b4675b0269809de27172a050e8767a857077635eda1738db0874d63a79f2b6dd",
-    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet_tran/scnet_tran_4stem_zftrubo.ckpt": "253882ba7222fd07bad164044b9b0d980a39bbb3e243be64d748244aff8fd4ef",
+    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet_masked/scnet_masked_small_4stem_zfturbo.ckpt": "dcd70804f21d97a63e32e246ef6a8fe32644cbae6399be857df3215b3288ece9",
+    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet_masked/scnet_masked_xl_ihf_4stem_zfturbo.ckpt": "b4675b0269809de27172a050e8767a857077635eda1738db0874d63a79f2b6dd",
+    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet_tran/scnet_tran_4stem_zfturbo.ckpt": "253882ba7222fd07bad164044b9b0d980a39bbb3e243be64d748244aff8fd4ef",
     "https://huggingface.co/pcunwa/BS-Roformer-HyperACE/resolve/main/bs_hyperace.ckpt": "907ac3c899a1ecdfcfa7491bb31936d26a4d472bdb5efb258237fdca666c0d6a",
     "https://huggingface.co/pcunwa/BS-Roformer-HyperACE/resolve/main/v2_inst/bs_roformer_inst_hyperacev2.ckpt": "4d61178ef966d2b4e9ad456ffbbc6fd5b2828df07a7af32931142c1a5ff1fe6f",
     "https://huggingface.co/pcunwa/BS-Roformer-HyperACE/resolve/main/v2_voc/bs_roformer_voc_hyperacev2.ckpt": "54cf516f621f2f460bf660ed137e244b8931bf7a2ce85ddceecff816dbc4d668"
@@ -483,6 +486,22 @@
     "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_vocals_viperx.ckpt": {
       "checkpoint": "model_mel_band_roformer_ep_3005_sdr_11.4360.ckpt",
       "evidence": "Same size as the upstream release asset; identical first 1 MiB, middle 1 MiB and last 4 MiB (zip central directory with per-record CRC-32), checked 2026-09-22."
+    },
+    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet/scnet_xl_4stem_zftrubo.ckpt": {
+      "checkpoint": "scnet_checkpoint_musdb18.ckpt",
+      "evidence": "Upstream renamed this file to scnet_xl_4stem_zfturbo.ckpt; both have Hugging Face SHA-256 1bc0d1abb20bfdf9..., which equals Politrees scnet_checkpoint_musdb18.ckpt, checked 2027-01-01."
+    },
+    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet_masked/scnet_masked_small_4stem_zftrubo.ckpt": {
+      "checkpoint": "scnet_masked_small_4stem_zfturbo.ckpt",
+      "evidence": "Upstream renamed this file to scnet_masked_small_4stem_zfturbo.ckpt; both have Hugging Face SHA-256 dcd70804f21d97a6..., checked 2027-01-01."
+    },
+    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet_masked/scnet_masked_xl_ihf_4stem_zftrubo.ckpt": {
+      "checkpoint": "scnet_masked_xl_ihf_4stem_zfturbo.ckpt",
+      "evidence": "Upstream renamed this file to scnet_masked_xl_ihf_4stem_zfturbo.ckpt; both have Hugging Face SHA-256 b4675b0269809de2..., checked 2027-01-01."
+    },
+    "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/scnet_tran/scnet_tran_4stem_zftrubo.ckpt": {
+      "checkpoint": "scnet_tran_4stem_zfturbo.ckpt",
+      "evidence": "Upstream renamed this file to scnet_tran_4stem_zfturbo.ckpt; both have Hugging Face SHA-256 253882ba7222fd07..., checked 2027-01-01."
     }
   },
   "withdrawn": {

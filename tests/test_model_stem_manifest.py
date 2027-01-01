@@ -770,7 +770,7 @@ class ManifestValidationTests(unittest.TestCase):
                 continue
             declarations.append((model_id, declaration, target_match.group(1)))
 
-        self.assertEqual(len(declarations), 310)
+        self.assertEqual(len(declarations), 312)
         self.assertNotIn(
             "mdx:MDX23C-De-Reverb-aufr33-jarredou",
             {model_id for model_id, _declaration, _target in declarations},
@@ -890,8 +890,8 @@ class ManifestValidationTests(unittest.TestCase):
         current_models = current_ids.intersection(registry.models)
         current_waivers = current_ids.intersection(registry.waivers)
 
-        self.assertEqual(len(current_ids), 412)
-        self.assertEqual(len(current_models), 410)
+        self.assertEqual(len(current_ids), 415)
+        self.assertEqual(len(current_models), 413)
         self.assertEqual(
             current_waivers,
             {
@@ -907,6 +907,9 @@ class ManifestValidationTests(unittest.TestCase):
                 "mdx:mbr_guitar_becruily",
                 "mdx:mbr_inst_becruily",
                 "mdx:mel_band_roformer_voc_fullness_v4_gabox",
+                "mdx:scnet_masked_small_4stem_zftrubo",
+                "mdx:scnet_masked_xl_ihf_4stem_zftrubo",
+                "mdx:scnet_tran_4stem_zftrubo",
                 *(Path(__file__).with_name("fixtures") / "catalogue" / "retired_duplicate_ids.txt")
                 .read_text(encoding="utf-8")
                 .split(),
@@ -956,7 +959,7 @@ class ManifestValidationTests(unittest.TestCase):
     def test_bundled_manifest_loads_core_roles_pairs_and_reviewed_catalogue(self) -> None:
         registry = load_stem_manifest(BUNDLED_MANIFEST_PATH)
 
-        self.assertEqual(len(registry.models), 494)
+        self.assertEqual(len(registry.models), 500)
         self.assertEqual(len(registry.waivers), 2)
         self.assertIn(StemRoleId("vocal.vocals"), registry.roles)
         self.assertEqual(

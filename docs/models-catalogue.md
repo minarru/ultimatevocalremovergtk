@@ -1,6 +1,6 @@
 # UVR Model Catalogue (TRvlvr + Politrees + extras + mvsepless)
 
-Generated: 2026-12-16 11:42 UTC by `scripts/generate_models_catalogue.py`.
+Generated: 2027-01-01 16:18 UTC by `scripts/generate_models_catalogue.py`.
 
 Regenerate after catalogue updates:
 
@@ -28,17 +28,17 @@ The GUI should show **Vocals** / **Instrumental** for 2-stem yaml pairs, not Dem
 ## Source provenance
 
 - Snapshot mode: `force`
-- Source refreshed: extras, upstream, politrees, mvsepless
+- Source refreshed: extras, politrees, upstream, mvsepless
 - Source stale: none
 - Source failed: none
 - Source upstream live: True
-- Cache community: 0m old
-- Cache yaml: 0m old
+- Cache community: 1m old
+- Cache yaml: 1m old
 
 ## Summary
 
-- Total catalogue entries: **412**
-- Entries with resolved metadata: **412**
+- Total catalogue entries: **415**
+- Entries with resolved metadata: **415**
 - Unknown intent remaining: **2**
 - Flagged mismatches: **0**
 - Unsupported mvsepless entries (omitted): **0**
@@ -82,7 +82,6 @@ The GUI should show **Vocals** / **Instrumental** for 2-stem yaml pairs, not Dem
 | VR Architecture | VR v5 — DeNoise · FoxJoy | special_fx | Noise Removed, Noise | two_stem | noise | — |
 | VR Architecture | VR v5 — DeNoise Lite · FoxJoy | special_fx | Noise Removed, Noise | two_stem | noise | — |
 | VR Architecture | VR v5 — DeReverb · Aufr33 & Jarredou | special_fx | Reverb Removed, Reverb | two_stem | dry | — |
-| MDX-Net | BandSplit Roformer — Guitar · Kimberley Xlance | specialty_stem | Guitar (+ Guitar Removed complement) | specialty_target:guitar | guitar | — |
 | MDX-Net | BandSplit PolarFormer — 09-07-2026 (4 Stems) · Aname | multi_stem | Multi-stem: Vocals, Residual, Drums, Bass | multi_stem | vocals | — |
 | MDX-Net | BandSplit PolarFormer — Lazy Bat (4 Stems) · Aname | multi_stem | Multi-stem: Vocals, Residual, Drums, Bass | multi_stem | vocals | — |
 | MDX-Net | BandSplit PolarFormer — Instrumental/Vocals Duality Lazy Bat · Aname | dual_voc_inst | Vocals or Instrumental — both are first-class 2-st… | two_stem | vocals | — |
@@ -91,8 +90,8 @@ The GUI should show **Vocals** / **Instrumental** for 2-stem yaml pairs, not Dem
 | MDX-Net | BandSplit PolarFormer — Vocals · ZFTurbo | vocals | Vocals / Instrumental | vocal_target | vocals | — |
 | MDX-Net | BandSplit Roformer (4 Stems) · ZFTurbo | multi_stem | Multi-stem: Vocals, Drums, Bass, Residual | multi_stem | drums | — |
 | MDX-Net | BandSplit Roformer (4 Stems) · Aname | multi_stem | Multi-stem: Vocals, Drums, Bass, Residual | multi_stem | drums | — |
+| MDX-Net | BandSplit Roformer — Bass (From SW) · Xlance | specialty_stem | Bass (+ Bass Removed complement) | single_target:bass | bass | — |
 | MDX-Net | BandSplit Roformer — Bass Experimental · BeatLoo Labs | specialty_stem | Bass (+ Bass Removed complement) | single_target:bass | bass | — |
-| MDX-Net | BandSplit Roformer — Bass · Xlance | specialty_stem | Bass (+ Bass Removed complement) | single_target:bass | bass | — |
 | MDX-Net | BandSplit Roformer — Bowed Strings · Gilliaaan | specialty_stem | Bowed Strings, Bowed Strings Removed | two_stem | strings | — |
 | MDX-Net | BandSplit Roformer — Bowed Strings v2 · Gilliaaan | specialty_stem | Bowed Strings, Bowed Strings Removed | two_stem | strings | — |
 | MDX-Net | BandSplit Roformer — DeEffect · Gilliaaan | special_fx | Effects Removed (+ Effects complement) | vocal_target | vocals | — |
@@ -100,12 +99,13 @@ The GUI should show **Vocals** / **Instrumental** for 2-stem yaml pairs, not Dem
 | MDX-Net | BandSplit Roformer — DeReverb (SDR 22.50) · Anvuew | special_fx | Reverb Removed (+ Reverb complement) | special_fx_target:noreverb | noreverb | — |
 | MDX-Net | BandSplit Roformer — DeReverb 256-8 · Anvuew | special_fx | Reverb Removed (+ Reverb complement) | special_fx_target:noreverb | noreverb | — |
 | MDX-Net | BandSplit Roformer — DeReverb Room · Anvuew | special_fx | Reverb Removed (+ Reverb complement) | special_fx_target:noreverb | noreverb | — |
+| MDX-Net | BandSplit Roformer — Drums (From SW) · Xlance | specialty_stem | Drums (+ Drums Removed complement) | single_target:drums | drums | — |
 | MDX-Net | BandSplit Roformer — Drums Duality · Gilliaaan | specialty_stem | Drums, Drums Removed | two_stem | drums | — |
 | MDX-Net | BandSplit Roformer — Drums Experimental · BeatLoo Labs | specialty_stem | Drums (+ Drums Removed complement) | single_target:drums | drums | — |
-| MDX-Net | BandSplit Roformer — Drums v1 · Xlance | specialty_stem | Drums (+ Drums Removed complement) | single_target:drums | drums | — |
 | MDX-Net | BandSplit Roformer — Drums v2 · Xlance | specialty_stem | Drums (+ Drums Removed complement) | single_target:drums | drums | — |
 | MDX-Net | BandSplit Roformer — FNF (Friday Night Funkin) Voices · MrDense67 | vocals | Vocals / Instrumental | vocal_target | Voices | — |
 | MDX-Net | BandSplit Roformer — FNF (Friday Night Funkin) Voices v2 · MrDense67 | vocals | Vocals / Instrumental | vocal_target | Voices | — |
+| MDX-Net | BandSplit Roformer — Guitar (From SW) · Xlance | specialty_stem | Guitar (+ Guitar Removed complement) | specialty_target:guitar | guitar | — |
 | MDX-Net | BandSplit Roformer — Instrumental Beta · neoculture | instrumental | Instrumental / Vocals | instrumental_target_other_yaml | other | — |
 | MDX-Net | BandSplit Roformer — Instrumental Large v2 · Unwa | instrumental | Instrumental / Vocals | single_target:instrument | instrument | — |
 | MDX-Net | BandSplit Roformer — Instrumental Resurrection · Gabox | instrumental | Instrumental / Vocals | instrumental_target_other_yaml | other | — |
@@ -183,6 +183,7 @@ The GUI should show **Vocals** / **Instrumental** for 2-stem yaml pairs, not Dem
 | MDX-Net | BandSplit Roformer — Orchestra v2 · Xlance | specialty_stem | Orchestra (+ Orchestra Removed complement) | single_target:orch | orch | — |
 | MDX-Net | BandSplit Roformer — Percussion v1 · Xlance | specialty_stem | Percussion (+ Percussion Removed complement) | single_target:percussion | percussion | — |
 | MDX-Net | BandSplit Roformer — Percussion v2 · Xlance | specialty_stem | Percussion (+ Percussion Removed complement) | single_target:percussion | percussion | — |
+| MDX-Net | BandSplit Roformer — Piano & Guitar · Becruily | multi_stem | Multi-stem: Piano, Guitar, Residual | multi_stem | piano | — |
 | MDX-Net | BandSplit Roformer — Resurrection v2 (Quality Test) · Unwa | vocals | Vocals / Instrumental | vocal_target | vocals | — |
 | MDX-Net | BandSplit Roformer — SW | multi_stem | Multi-stem: Vocals, Bass, Drums, Residual, Guitar,… | multi_stem | bass | — |
 | MDX-Net | BandSplit Roformer — SpeechSep · AliceN | specialty_stem | Speech (+ Music complement) | vocal_target | vocals | — |
@@ -290,7 +291,9 @@ The GUI should show **Vocals** / **Instrumental** for 2-stem yaml pairs, not Dem
 | MDX-Net | MelBand Roformer — Instrumental v1+ · Unwa | instrumental | Instrumental / Vocals | instrumental_target_other_yaml | other | — |
 | MDX-Net | MelBand Roformer — Invert Clean · Becruily | vocals | Vocals / Instrumental | vocal_target | Vocals | — |
 | MDX-Net | MelBand Roformer — Karaoke 25-02-2025 · GaboxR67 | karaoke | Instrumental with Backing Vocals / Lead Vocals | karaoke_unknown_primary | karaoke | — |
+| MDX-Net | MelBand Roformer — Karaoke Invert Fullness 06-12-2026 · GaboxR67 | karaoke | Instrumental with Backing Vocals / Lead Vocals | karaoke_instrumental_primary | other | — |
 | MDX-Net | MelBand Roformer — Karaoke Invert Fullness 30-11-2026 · GaboxR67 | karaoke | Instrumental with Backing Vocals / Lead Vocals | karaoke_instrumental_primary | other | — |
+| MDX-Net | MelBand Roformer — Karaoke Invert Fullness HY · GaboxR67 & Aufr33 | karaoke | Instrumental with Backing Vocals / Lead Vocals | karaoke_instrumental_primary | other | — |
 | MDX-Net | MelBand Roformer — Karaoke Small · GaboxR67 & Aufr33 | karaoke | Instrumental with Backing Vocals / Lead Vocals | karaoke_vocal_primary | Vocals | — |
 | MDX-Net | MelBand Roformer — Karaoke v1 · Gilliaaan | karaoke | Instrumental with Backing Vocals, Lead Vocals | karaoke_vocal_primary | lead | — |
 | MDX-Net | MelBand Roformer — Karaoke v2 · GaboxR67 | karaoke | Instrumental with Backing Vocals / Lead Vocals | karaoke_vocal_primary | Vocals | — |
@@ -486,7 +489,9 @@ Roformer karaoke yamls typically target **vocals** (lead) with instrumental comp
 | MDX-Net — UVR Karaoke | Vocals | yes | Instrumental with Backing Vocals, Lead Vocals |
 | MDX-Net — UVR Karaoke 2 | Instrumental | yes | Instrumental with Backing Vocals, Lead Vocals |
 | MelBand Roformer — Karaoke 25-02-2025 · GaboxR67 | karaoke | yes | Instrumental with Backing Vocals / Lead Vocals |
+| MelBand Roformer — Karaoke Invert Fullness 06-12-2026 · GaboxR67 | other | yes | Instrumental with Backing Vocals / Lead Vocals |
 | MelBand Roformer — Karaoke Invert Fullness 30-11-2026 · GaboxR67 | other | yes | Instrumental with Backing Vocals / Lead Vocals |
+| MelBand Roformer — Karaoke Invert Fullness HY · GaboxR67 & Aufr33 | other | yes | Instrumental with Backing Vocals / Lead Vocals |
 | MelBand Roformer — Karaoke Small · GaboxR67 & Aufr33 | Vocals | yes | Instrumental with Backing Vocals / Lead Vocals |
 | MelBand Roformer — Karaoke v1 · Gilliaaan | lead | yes | Instrumental with Backing Vocals, Lead Vocals |
 | MelBand Roformer — Karaoke v2 · GaboxR67 | Vocals | yes | Instrumental with Backing Vocals / Lead Vocals |
@@ -893,21 +898,6 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 
 ## MDX-Net (detail)
 
-### BandSplit Roformer — Guitar · Kimberley Xlance
-
-- **Source:** mvsepless
-- **Weight:** `bs_gtr_xlancer.ckpt`
-- **Config:** `bs_gtr_xlancer_config.yaml`
-- **Architecture:** BS Roformer
-- **Name intent:** specialty_stem
-- **Backend focus:** specialty_target:guitar
-- **Primary stem (backend):** `guitar`
-- **Instruments:** guitar, other
-- **Target instrument:** `guitar`
-- **Best result:** Guitar (+ Guitar Removed complement)
-- **Save stems UI:** UI: Guitar / Guitar Removed subset
-- **Metadata:** bundled_yaml:bs_gtr_xlancer_config.yaml
-
 ### BandSplit PolarFormer — 09-07-2026 (4 Stems) · Aname
 
 - **Source:** mvsepless
@@ -1025,6 +1015,21 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 - **Save stems UI:** UI: Vocals / Drums / Bass / Residual subset
 - **Metadata:** bundled_yaml:bs_4stem_aname_config.yaml
 
+### BandSplit Roformer — Bass (From SW) · Xlance
+
+- **Source:** mvsepless
+- **Weight:** `bs_bass_xlancer.ckpt`
+- **Config:** `bs_bass_xlancer_config.yaml`
+- **Architecture:** BS Roformer
+- **Name intent:** specialty_stem
+- **Backend focus:** single_target:bass
+- **Primary stem (backend):** `bass`
+- **Instruments:** bass, other
+- **Target instrument:** `bass`
+- **Best result:** Bass (+ Bass Removed complement)
+- **Save stems UI:** UI: Bass / Bass Removed subset
+- **Metadata:** bundled_yaml:bs_bass_xlancer_config.yaml
+
 ### BandSplit Roformer — Bass Experimental · BeatLoo Labs
 
 - **Source:** mvsepless
@@ -1039,21 +1044,6 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 - **Best result:** Bass (+ Bass Removed complement)
 - **Save stems UI:** UI: Bass / Bass Removed subset
 - **Metadata:** bundled_yaml:bs_bass_beatloo_labs_config.yaml
-
-### BandSplit Roformer — Bass · Xlance
-
-- **Source:** mvsepless
-- **Weight:** `bs_bass_xlancer.ckpt`
-- **Config:** `bs_bass_xlancer_config.yaml`
-- **Architecture:** BS Roformer
-- **Name intent:** specialty_stem
-- **Backend focus:** single_target:bass
-- **Primary stem (backend):** `bass`
-- **Instruments:** bass, other
-- **Target instrument:** `bass`
-- **Best result:** Bass (+ Bass Removed complement)
-- **Save stems UI:** UI: Bass / Bass Removed subset
-- **Metadata:** bundled_yaml:bs_bass_xlancer_config.yaml
 
 ### BandSplit Roformer — Bowed Strings · Gilliaaan
 
@@ -1159,6 +1149,21 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 - **Save stems UI:** UI: Reverb Removed / Reverb
 - **Metadata:** bundled_yaml:bs_deverb_room_anvuew_config.yaml
 
+### BandSplit Roformer — Drums (From SW) · Xlance
+
+- **Source:** mvsepless
+- **Weight:** `bs_drums_xlancer.ckpt`
+- **Config:** `bs_drums_xlancer_config.yaml`
+- **Architecture:** BS Roformer
+- **Name intent:** specialty_stem
+- **Backend focus:** single_target:drums
+- **Primary stem (backend):** `drums`
+- **Instruments:** drums, other
+- **Target instrument:** `drums`
+- **Best result:** Drums (+ Drums Removed complement)
+- **Save stems UI:** UI: Drums / Drums Removed subset
+- **Metadata:** bundled_yaml:bs_drums_xlancer_config.yaml
+
 ### BandSplit Roformer — Drums Duality · Gilliaaan
 
 - **Source:** mvsepless
@@ -1187,21 +1192,6 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 - **Best result:** Drums (+ Drums Removed complement)
 - **Save stems UI:** UI: Drums / Drums Removed subset
 - **Metadata:** bundled_yaml:bs_drums_beatloo_labs_config.yaml
-
-### BandSplit Roformer — Drums v1 · Xlance
-
-- **Source:** mvsepless
-- **Weight:** `bs_drums_xlancer.ckpt`
-- **Config:** `bs_drums_xlancer_config.yaml`
-- **Architecture:** BS Roformer
-- **Name intent:** specialty_stem
-- **Backend focus:** single_target:drums
-- **Primary stem (backend):** `drums`
-- **Instruments:** drums, other
-- **Target instrument:** `drums`
-- **Best result:** Drums (+ Drums Removed complement)
-- **Save stems UI:** UI: Drums / Drums Removed subset
-- **Metadata:** bundled_yaml:bs_drums_xlancer_config.yaml
 
 ### BandSplit Roformer — Drums v2 · Xlance
 
@@ -1247,6 +1237,21 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 - **Best result:** Vocals / Instrumental
 - **Save stems UI:** UI: Vocals / Instrumental
 - **Metadata:** bundled_yaml:bs_fnf2_mrdense67_config.yaml
+
+### BandSplit Roformer — Guitar (From SW) · Xlance
+
+- **Source:** mvsepless
+- **Weight:** `bs_gtr_xlancer.ckpt`
+- **Config:** `bs_gtr_xlancer_config.yaml`
+- **Architecture:** BS Roformer
+- **Name intent:** specialty_stem
+- **Backend focus:** specialty_target:guitar
+- **Primary stem (backend):** `guitar`
+- **Instruments:** guitar, other
+- **Target instrument:** `guitar`
+- **Best result:** Guitar (+ Guitar Removed complement)
+- **Save stems UI:** UI: Guitar / Guitar Removed subset
+- **Metadata:** bundled_yaml:bs_gtr_xlancer_config.yaml
 
 ### BandSplit Roformer — Instrumental Beta · neoculture
 
@@ -2407,6 +2412,20 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 - **Best result:** Percussion (+ Percussion Removed complement)
 - **Save stems UI:** UI: Percussion / Percussion Removed subset
 - **Metadata:** bundled_yaml:bs_perc2_xlancer_config.yaml
+
+### BandSplit Roformer — Piano & Guitar · Becruily
+
+- **Source:** mvsepless
+- **Weight:** `bs_piano_guitar_becruily.ckpt`
+- **Config:** `bs_piano_guitar_becruily_config.yaml`
+- **Architecture:** BS Roformer
+- **Name intent:** multi_stem
+- **Backend focus:** multi_stem
+- **Primary stem (backend):** `piano`
+- **Instruments:** piano, guitar, other
+- **Best result:** Multi-stem: Piano, Guitar, Residual
+- **Save stems UI:** UI: Piano / Guitar / Residual subset
+- **Metadata:** bundled_yaml:bs_piano_guitar_becruily_config.yaml
 
 ### BandSplit Roformer — Resurrection v2 (Quality Test) · Unwa
 
@@ -3955,6 +3974,22 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 - **Save stems UI:** UI: Instrumental with Backing Vocals / Lead Vocals
 - **Metadata:** bundled_yaml:mbr_karaoke25022025_gabox_config.yaml
 
+### MelBand Roformer — Karaoke Invert Fullness 06-12-2026 · GaboxR67
+
+- **Source:** mvsepless
+- **Weight:** `mbr_karaoke06122026_gabox.ckpt`
+- **Config:** `mbr_karaoke06122026_gabox_config.yaml`
+- **Architecture:** Mel-Band Roformer
+- **Name intent:** karaoke
+- **Backend focus:** karaoke_instrumental_primary
+- **Primary stem (backend):** `other`
+- **Instruments:** other, vocals
+- **Target instrument:** `other`
+- **Karaoke model:** yes
+- **Best result:** Instrumental with Backing Vocals / Lead Vocals
+- **Save stems UI:** UI: Instrumental with Backing Vocals / Lead Vocals
+- **Metadata:** bundled_yaml:mbr_karaoke06122026_gabox_config.yaml
+
 ### MelBand Roformer — Karaoke Invert Fullness 30-11-2026 · GaboxR67
 
 - **Source:** mvsepless
@@ -3970,6 +4005,22 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 - **Best result:** Instrumental with Backing Vocals / Lead Vocals
 - **Save stems UI:** UI: Instrumental with Backing Vocals / Lead Vocals
 - **Metadata:** bundled_yaml:mbr_karaoke30112026_gabox_config.yaml
+
+### MelBand Roformer — Karaoke Invert Fullness HY · GaboxR67 & Aufr33
+
+- **Source:** mvsepless
+- **Weight:** `mbr_karaoke_invert_hy_gabox_aufr33.ckpt`
+- **Config:** `mbr_karaoke_invert_hy_gabox_aufr33_config.yaml`
+- **Architecture:** Mel-Band Roformer
+- **Name intent:** karaoke
+- **Backend focus:** karaoke_instrumental_primary
+- **Primary stem (backend):** `other`
+- **Instruments:** other, vocals
+- **Target instrument:** `other`
+- **Karaoke model:** yes
+- **Best result:** Instrumental with Backing Vocals / Lead Vocals
+- **Save stems UI:** UI: Instrumental with Backing Vocals / Lead Vocals
+- **Metadata:** bundled_yaml:mbr_karaoke_invert_hy_gabox_aufr33_config.yaml
 
 ### MelBand Roformer — Karaoke Small · GaboxR67 & Aufr33
 
@@ -5984,8 +6035,8 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 ### SCNet — Masked Small (4 Stems) · ZFTurbo
 
 - **Source:** mvsepless
-- **Weight:** `scnet_masked_small_4stem_zftrubo.ckpt`
-- **Config:** `scnet_masked_small_4stem_zftrubo_config.yaml`
+- **Weight:** `scnet_masked_small_4stem_zfturbo.ckpt`
+- **Config:** `scnet_masked_small_4stem_zfturbo_config.yaml`
 - **Architecture:** SCNet Masked
 - **Name intent:** multi_stem
 - **Backend focus:** multi_stem
@@ -5993,13 +6044,13 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 - **Instruments:** drums, bass, other, vocals
 - **Best result:** Multi-stem: Vocals, Drums, Bass, Residual
 - **Save stems UI:** UI: Vocals / Drums / Bass / Residual subset
-- **Metadata:** bundled_yaml:scnet_masked_small_4stem_zftrubo_config.yaml
+- **Metadata:** remote_yaml:scnet_masked_small_4stem_zfturbo_config.yaml
 
 ### SCNet — Masked XL IHF (4 Stems) · ZFTurbo
 
 - **Source:** mvsepless
-- **Weight:** `scnet_masked_xl_ihf_4stem_zftrubo.ckpt`
-- **Config:** `scnet_masked_xl_ihf_4stem_zftrubo_config.yaml`
+- **Weight:** `scnet_masked_xl_ihf_4stem_zfturbo.ckpt`
+- **Config:** `scnet_masked_xl_ihf_4stem_zfturbo_config.yaml`
 - **Architecture:** SCNet Masked
 - **Name intent:** multi_stem
 - **Backend focus:** multi_stem
@@ -6007,7 +6058,7 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 - **Instruments:** drums, bass, other, vocals
 - **Best result:** Multi-stem: Vocals, Drums, Bass, Residual
 - **Save stems UI:** UI: Vocals / Drums / Bass / Residual subset
-- **Metadata:** bundled_yaml:scnet_masked_xl_ihf_4stem_zftrubo_config.yaml
+- **Metadata:** remote_yaml:scnet_masked_xl_ihf_4stem_zfturbo_config.yaml
 
 ### SCNet — Masked ChoirSep · Dry Paint Dealer Undr
 
@@ -6068,8 +6119,8 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 ### SCNet — Tran (4 Stems) · ZFTurbo
 
 - **Source:** mvsepless
-- **Weight:** `scnet_tran_4stem_zftrubo.ckpt`
-- **Config:** `scnet_tran_4stem_zftrubo_config.yaml`
+- **Weight:** `scnet_tran_4stem_zfturbo.ckpt`
+- **Config:** `scnet_tran_4stem_zfturbo_config.yaml`
 - **Architecture:** SCNet Tran
 - **Name intent:** multi_stem
 - **Backend focus:** multi_stem
@@ -6077,7 +6128,7 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 - **Instruments:** drums, bass, other, vocals
 - **Best result:** Multi-stem: Vocals, Drums, Bass, Residual
 - **Save stems UI:** UI: Vocals / Drums / Bass / Residual subset
-- **Metadata:** bundled_yaml:scnet_tran_4stem_zftrubo_config.yaml
+- **Metadata:** remote_yaml:scnet_tran_4stem_zfturbo_config.yaml
 
 ### SCNet — XL IHF (4 Stems) · ZFTurbo
 
@@ -6393,7 +6444,7 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 
 ### Demucs v3 — MDX Extra Quantized
 
-- **Source:** TRvlvr+Politrees
+- **Source:** Politrees
 - **Weight:** `83fc094f-4a16d450.th`
 - **Config:** `mdx_extra_q.yaml`
 - **Name intent:** multi_stem
@@ -6405,7 +6456,7 @@ native output `other` (not `Instrumental`). Backend `primary_stem` is therefore
 
 ### Demucs v3 — MDX Quantized
 
-- **Source:** TRvlvr+Politrees
+- **Source:** Politrees
 - **Weight:** `b72baf4e-8778635e.th`
 - **Config:** `mdx_q.yaml`
 - **Name intent:** multi_stem

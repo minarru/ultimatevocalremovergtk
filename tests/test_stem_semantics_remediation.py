@@ -222,18 +222,24 @@ class ReviewedDecisionLedgerTests(unittest.TestCase):
         expected_models = self.fixture["models"]
         actual_models = self.manifest["models"]
         # The Task 5 fixture is historical. Later reviewed decisions have their
-        # own config and output-route assertions in test_mvsepless_september_review
-        # and test_mvsepless_december_review.
+        # own config and output-route assertions in test_mvsepless_september_review,
+        # test_mvsepless_december_review and test_renamed_checkpoints.
         later_reviewed_ids = {
             "mdx:bs_bowed_str2_gilliaaan",
             "mdx:bs_deeffect_gilliaaan",
             "mdx:bs_delimit_becruily",
             "mdx:bs_invert_clean1_gilliaaan",
+            "mdx:bs_piano_guitar_becruily",
             "mdx:bs_pope_karaoke2_lambda",
+            "mdx:mbr_karaoke06122026_gabox",
             "mdx:mbr_karaoke1_gilliaaan",
             "mdx:mbr_karaoke30112026_gabox",
+            "mdx:mbr_karaoke_invert_hy_gabox_aufr33",
             "mdx:mbr_mid_side3_gilliaaan",
             "mdx:mbr_xeno3",
+            "mdx:scnet_masked_small_4stem_zfturbo",
+            "mdx:scnet_masked_xl_ihf_4stem_zfturbo",
+            "mdx:scnet_tran_4stem_zfturbo",
         }
         self.assertEqual(set(actual_models), set(expected_models) | later_reviewed_ids)
         historical_models = {model_id: actual_models[model_id] for model_id in expected_models}
@@ -262,7 +268,9 @@ class ReviewedDecisionLedgerTests(unittest.TestCase):
             | {
                 "mdx:bs_pope_karaoke2_lambda",
                 "mdx:mbr_karaoke1_gilliaaan",
+                "mdx:mbr_karaoke06122026_gabox",
                 "mdx:mbr_karaoke30112026_gabox",
+                "mdx:mbr_karaoke_invert_hy_gabox_aufr33",
             },
         )
 

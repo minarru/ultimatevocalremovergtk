@@ -861,8 +861,8 @@ class UnifiedManifestCatalogueSemanticsTests(unittest.TestCase):
         current_declarations = current_ids.intersection(registry.models)
         current_waivers = current_ids.intersection(registry.waivers)
 
-        self.assertEqual((len(current_ids), len(retired_ids)), (412, 84))
-        self.assertEqual(len(current_declarations), 410)
+        self.assertEqual((len(current_ids), len(retired_ids)), (415, 87))
+        self.assertEqual(len(current_declarations), 413)
         self.assertEqual(
             current_waivers,
             {
@@ -870,10 +870,10 @@ class UnifiedManifestCatalogueSemanticsTests(unittest.TestCase):
                 "apollo:apollo_edm_by_essid",
             },
         )
-        self.assertEqual(len(registry.models), 494)
+        self.assertEqual(len(registry.models), 500)
         self.assertEqual(
             sum(len(registry.models[model_id].contexts) for model_id in current_declarations),
-            436,
+            441,
         )
         self.assertEqual(len(registry.pairs), 4)
 

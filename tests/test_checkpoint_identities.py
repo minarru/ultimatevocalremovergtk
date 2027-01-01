@@ -80,7 +80,7 @@ class ParseCheckpointIdentitiesTests(unittest.TestCase):
     def test_bundled_table_is_valid_and_covers_the_reviewed_rows(self) -> None:
         identities = load_checkpoint_identities()
         self.assertGreater(len(identities.content_ids), 400)
-        self.assertEqual(len(identities.rehosts), 11)
+        self.assertEqual(len(identities.rehosts), 15)
         self.assertEqual(len(identities.withdrawn), 1)
 
 

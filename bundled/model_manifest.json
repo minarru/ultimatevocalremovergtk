@@ -683,7 +683,7 @@
         "catalogue_label": "Demucs v3: mdx_extra_q",
         "metadata_source": "catalogue_demucs_declaration",
         "primary_artifact": "83fc094f-4a16d450.th",
-        "source": "TRvlvr+Politrees"
+        "source": "Politrees"
       },
       "display_alias": "Demucs v3 \u2014 MDX Extra Quantized",
       "lifecycle": "current",
@@ -726,7 +726,7 @@
         "catalogue_label": "Demucs v3: mdx_q",
         "metadata_source": "catalogue_demucs_declaration",
         "primary_artifact": "b72baf4e-8778635e.th",
-        "source": "TRvlvr+Politrees"
+        "source": "Politrees"
       },
       "display_alias": "Demucs v3 \u2014 MDX Quantized",
       "lifecycle": "current",
@@ -3601,7 +3601,7 @@
     },
     "mdx:bs_bass_xlancer": {
       "catalogue_evidence": {
-        "catalogue_label": "BS Roformer Bass by Xlance",
+        "catalogue_label": "BS Roformer Bass (From SW) by Xlance",
         "config_yaml": "bs_bass_xlancer_config.yaml",
         "metadata_source": "bundled_yaml:bs_bass_xlancer_config.yaml",
         "primary_artifact": "bs_bass_xlancer.ckpt",
@@ -4049,7 +4049,7 @@
     },
     "mdx:bs_drums_xlancer": {
       "catalogue_evidence": {
-        "catalogue_label": "BS Roformer Drums v1 by Xlance",
+        "catalogue_label": "BS Roformer Drums (From SW) by Xlance",
         "config_yaml": "bs_drums_xlancer_config.yaml",
         "metadata_source": "bundled_yaml:bs_drums_xlancer_config.yaml",
         "primary_artifact": "bs_drums_xlancer.ckpt",
@@ -4151,13 +4151,12 @@
     },
     "mdx:bs_gtr_xlancer": {
       "catalogue_evidence": {
-        "catalogue_label": "BS Guitar by Kimberley Xlance",
+        "catalogue_label": "BS Roformer Guitar (From SW) by Xlance",
         "config_yaml": "bs_gtr_xlancer_config.yaml",
         "metadata_source": "bundled_yaml:bs_gtr_xlancer_config.yaml",
         "primary_artifact": "bs_gtr_xlancer.ckpt",
         "source": "mvsepless"
       },
-      "display_alias": "BandSplit Roformer \u2014 Guitar \u00b7 Kimberley Xlance",
       "lifecycle": "current",
       "stem_semantics": {
         "contexts": {
@@ -7481,6 +7480,59 @@
           "percussion"
         ],
         "review_note": "catalogue_id=mdx:bs_perc_xlancer; source=mvsepless; metadata_source=bundled_yaml:bs_perc_xlancer_config.yaml; native_signature=percussion; backend_primary=percussion; backend_target=percussion; reviewed_contexts=full_mix"
+      }
+    },
+    "mdx:bs_piano_guitar_becruily": {
+      "catalogue_evidence": {
+        "catalogue_label": "BS Roformer Piano & Guitar by Becruily",
+        "config_yaml": "bs_piano_guitar_becruily_config.yaml",
+        "metadata_source": "bundled_yaml:bs_piano_guitar_becruily_config.yaml",
+        "primary_artifact": "bs_piano_guitar_becruily.ckpt",
+        "source": "mvsepless"
+      },
+      "config_evidence": {
+        "bs_piano_guitar_becruily_config.yaml": {
+          "content_sha256": "d159d1735232f014f5eaae21bb978fc3ef4d750539c885d0cdaf0e7f51c36966",
+          "sources": [
+            "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_piano_guitar_becruily_config.yaml?download=true"
+          ],
+          "target_instrument": null,
+          "training_instruments": [
+            "piano",
+            "guitar",
+            "other"
+          ]
+        }
+      },
+      "display_alias": "BandSplit Roformer \u2014 Piano & Guitar \u00b7 Becruily",
+      "lifecycle": "current",
+      "stem_semantics": {
+        "contexts": {
+          "full_mix": {
+            "logical_primary": "instrument.piano",
+            "outputs": [
+              {
+                "native": "piano",
+                "role": "instrument.piano"
+              },
+              {
+                "native": "guitar",
+                "role": "instrument.guitar"
+              },
+              {
+                "native": "other",
+                "role": "residual.other"
+              }
+            ]
+          }
+        },
+        "intent": "multi_stem",
+        "native_signature": [
+          "piano",
+          "guitar",
+          "other"
+        ],
+        "review_note": "Reviewed 2027-01-01; catalogue_id=mdx:bs_piano_guitar_becruily; source=mvsepless; metadata_source=bundled_yaml:bs_piano_guitar_becruily_config.yaml; backend_primary=piano; upstream_revision=2e8af462e8023d2a458bc15f8daefa20111aeecd; checkpoint_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_piano_guitar_becruily.ckpt?download=true; config_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/bs_roformer/bs_piano_guitar_becruily_config.yaml?download=true; config_sha256=d159d1735232f014f5eaae21bb978fc3ef4d750539c885d0cdaf0e7f51c36966; native_signature=piano|guitar|other; backend_target=; reviewed_contexts=full_mix; synthetic forward pass finite; checkpoint state_dict keys match; no ignored config keys. Three native outputs (num_stems=3, no target): piano, guitar and the residual other, which holds everything else in the mix including vocals."
       }
     },
     "mdx:bs_pope_4stem_09072026_aname": {
@@ -12144,6 +12196,71 @@
         "review_note": "catalogue_id=mdx:mbr_invert_clean_becruily; source=mvsepless; metadata_source=remote_yaml:mbr_invert_clean_becruily_config.yaml; checkpoint_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_invert_clean_becruily.ckpt?download=true; config_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_invert_clean_becruily_config.yaml?download=true; config_sha256=d5a9551d1f1d1b2f0ac4b911a62d6deb36bbe3b965dadb6207dbe19ba002b547; native_signature=Vocals; backend_primary=Vocals; backend_target=Vocals; reviewed_contexts=full_mix"
       }
     },
+    "mdx:mbr_karaoke06122026_gabox": {
+      "catalogue_evidence": {
+        "catalogue_label": "Mel-Band Roformer Karaoke Invert Fullness 06-12-2026 by GaboxR67",
+        "config_yaml": "mbr_karaoke06122026_gabox_config.yaml",
+        "metadata_source": "bundled_yaml:mbr_karaoke06122026_gabox_config.yaml",
+        "primary_artifact": "mbr_karaoke06122026_gabox.ckpt",
+        "source": "mvsepless"
+      },
+      "config_evidence": {
+        "mbr_karaoke06122026_gabox_config.yaml": {
+          "content_sha256": "d8a29ddec1183eef09c052d28ef0b21d0ece6d99678e8de2438dddd9246610b7",
+          "sources": [
+            "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke06122026_gabox_config.yaml?download=true"
+          ],
+          "target_instrument": "other",
+          "training_instruments": [
+            "other",
+            "vocals"
+          ]
+        }
+      },
+      "display_alias": "MelBand Roformer \u2014 Karaoke Invert Fullness 06-12-2026 \u00b7 GaboxR67",
+      "lifecycle": "current",
+      "stem_semantics": {
+        "contexts": {
+          "full_mix": {
+            "logical_primary": "mix.instrumental_with_backing_vocals",
+            "logical_secondary": "vocal.lead",
+            "outputs": [
+              {
+                "complement_of": "mix.instrumental_with_backing_vocals",
+                "native": null,
+                "production": "derived",
+                "role": "vocal.lead"
+              },
+              {
+                "native": "other",
+                "role": "mix.instrumental_with_backing_vocals"
+              }
+            ]
+          },
+          "vocal_split": {
+            "logical_primary": "vocal.backing",
+            "logical_secondary": "vocal.lead",
+            "outputs": [
+              {
+                "complement_of": "vocal.backing",
+                "native": null,
+                "production": "derived",
+                "role": "vocal.lead"
+              },
+              {
+                "native": "other",
+                "role": "vocal.backing"
+              }
+            ]
+          }
+        },
+        "intent": "karaoke",
+        "native_signature": [
+          "other"
+        ],
+        "review_note": "Reviewed 2027-01-01; catalogue_id=mdx:mbr_karaoke06122026_gabox; source=mvsepless; metadata_source=bundled_yaml:mbr_karaoke06122026_gabox_config.yaml; backend_primary=other; upstream_revision=2e8af462e8023d2a458bc15f8daefa20111aeecd; checkpoint_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke06122026_gabox.ckpt?download=true; config_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke06122026_gabox_config.yaml?download=true; config_sha256=d8a29ddec1183eef09c052d28ef0b21d0ece6d99678e8de2438dddd9246610b7; native_signature=other; backend_target=other; reviewed_contexts=full_mix|vocal_split; synthetic forward pass finite; checkpoint state_dict keys match; no ignored config keys. Karaoke Invert naming and category Karaoke match the reviewed mbr_karaoke30112026_gabox route: native other is the instrumental kept with backing vocals, and lead vocals are its derived complement."
+      }
+    },
     "mdx:mbr_karaoke1_gabox": {
       "catalogue_evidence": {
         "catalogue_label": "Mel-Band Roformer Karaoke v1 by GaboxR67",
@@ -12689,6 +12806,71 @@
           "Vocals"
         ],
         "review_note": "catalogue_id=mdx:mbr_karaoke_fusion_total_aggr_gonzaluigi; source=mvsepless; metadata_source=bundled_yaml:mbr_karaoke_fusion_total_aggr_gonzaluigi_config.yaml; native_signature=Vocals; backend_primary=Vocals; backend_target=Vocals; reviewed_contexts=full_mix|vocal_split"
+      }
+    },
+    "mdx:mbr_karaoke_invert_hy_gabox_aufr33": {
+      "catalogue_evidence": {
+        "catalogue_label": "Mel-Band Roformer Karaoke Invert Fullness HY by GaboxR67 & Aufr33",
+        "config_yaml": "mbr_karaoke_invert_hy_gabox_aufr33_config.yaml",
+        "metadata_source": "bundled_yaml:mbr_karaoke_invert_hy_gabox_aufr33_config.yaml",
+        "primary_artifact": "mbr_karaoke_invert_hy_gabox_aufr33.ckpt",
+        "source": "mvsepless"
+      },
+      "config_evidence": {
+        "mbr_karaoke_invert_hy_gabox_aufr33_config.yaml": {
+          "content_sha256": "cadf118732de796c4054504ed307230929afe3603eb7bc115a25eab39e929a64",
+          "sources": [
+            "https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke_invert_hy_gabox_aufr33_config.yaml?download=true"
+          ],
+          "target_instrument": "other",
+          "training_instruments": [
+            "other",
+            "vocals"
+          ]
+        }
+      },
+      "display_alias": "MelBand Roformer \u2014 Karaoke Invert Fullness HY \u00b7 GaboxR67 & Aufr33",
+      "lifecycle": "current",
+      "stem_semantics": {
+        "contexts": {
+          "full_mix": {
+            "logical_primary": "mix.instrumental_with_backing_vocals",
+            "logical_secondary": "vocal.lead",
+            "outputs": [
+              {
+                "complement_of": "mix.instrumental_with_backing_vocals",
+                "native": null,
+                "production": "derived",
+                "role": "vocal.lead"
+              },
+              {
+                "native": "other",
+                "role": "mix.instrumental_with_backing_vocals"
+              }
+            ]
+          },
+          "vocal_split": {
+            "logical_primary": "vocal.backing",
+            "logical_secondary": "vocal.lead",
+            "outputs": [
+              {
+                "complement_of": "vocal.backing",
+                "native": null,
+                "production": "derived",
+                "role": "vocal.lead"
+              },
+              {
+                "native": "other",
+                "role": "vocal.backing"
+              }
+            ]
+          }
+        },
+        "intent": "karaoke",
+        "native_signature": [
+          "other"
+        ],
+        "review_note": "Reviewed 2027-01-01; catalogue_id=mdx:mbr_karaoke_invert_hy_gabox_aufr33; source=mvsepless; metadata_source=bundled_yaml:mbr_karaoke_invert_hy_gabox_aufr33_config.yaml; backend_primary=other; upstream_revision=2e8af462e8023d2a458bc15f8daefa20111aeecd; checkpoint_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke_invert_hy_gabox_aufr33.ckpt?download=true; config_url=https://huggingface.co/noblebarkrr/mvsepless_resources/resolve/main/mel_band_roformer/mbr_karaoke_invert_hy_gabox_aufr33_config.yaml?download=true; config_sha256=cadf118732de796c4054504ed307230929afe3603eb7bc115a25eab39e929a64; native_signature=other; backend_target=other; reviewed_contexts=full_mix|vocal_split; synthetic forward pass finite; checkpoint state_dict keys match; no ignored config keys. Karaoke Invert naming and category Karaoke match the reviewed mbr_karaoke30112026_gabox route: native other is the instrumental kept with backing vocals, and lead vocals are its derived complement."
       }
     },
     "mdx:mbr_karaoke_small_gabox_aufr33": {
@@ -18095,7 +18277,8 @@
         "primary_artifact": "scnet_masked_small_4stem_zftrubo.ckpt",
         "source": "mvsepless"
       },
-      "lifecycle": "current",
+      "display_alias": "SCNet \u2014 Masked Small (4 Stems) \u00b7 ZFTurbo",
+      "lifecycle": "retired",
       "stem_semantics": {
         "contexts": {
           "full_mix": {
@@ -18130,12 +18313,12 @@
         "review_note": "catalogue_id=mdx:scnet_masked_small_4stem_zftrubo; source=mvsepless; metadata_source=bundled_yaml:scnet_masked_small_4stem_zftrubo_config.yaml; native_signature=drums|bass|other|vocals; backend_primary=drums; backend_target=; reviewed_contexts=full_mix"
       }
     },
-    "mdx:scnet_masked_xl_ihf_4stem_zftrubo": {
+    "mdx:scnet_masked_small_4stem_zfturbo": {
       "catalogue_evidence": {
-        "catalogue_label": "SCNet Masked 4 Stems XL IHF by ZFTurbo",
-        "config_yaml": "scnet_masked_xl_ihf_4stem_zftrubo_config.yaml",
-        "metadata_source": "bundled_yaml:scnet_masked_xl_ihf_4stem_zftrubo_config.yaml",
-        "primary_artifact": "scnet_masked_xl_ihf_4stem_zftrubo.ckpt",
+        "catalogue_label": "SCNet Masked 4 Stems Small by ZFTurbo",
+        "config_yaml": "scnet_masked_small_4stem_zfturbo_config.yaml",
+        "metadata_source": "remote_yaml:scnet_masked_small_4stem_zfturbo_config.yaml",
+        "primary_artifact": "scnet_masked_small_4stem_zfturbo.ckpt",
         "source": "mvsepless"
       },
       "lifecycle": "current",
@@ -18170,7 +18353,94 @@
           "other",
           "vocals"
         ],
+        "review_note": "catalogue_id=mdx:scnet_masked_small_4stem_zfturbo; source=mvsepless; metadata_source=bundled_yaml:scnet_masked_small_4stem_zfturbo_config.yaml; native_signature=drums|bass|other|vocals; backend_primary=drums; backend_target=; reviewed_contexts=full_mix"
+      }
+    },
+    "mdx:scnet_masked_xl_ihf_4stem_zftrubo": {
+      "catalogue_evidence": {
+        "catalogue_label": "SCNet Masked 4 Stems XL IHF by ZFTurbo",
+        "config_yaml": "scnet_masked_xl_ihf_4stem_zftrubo_config.yaml",
+        "metadata_source": "bundled_yaml:scnet_masked_xl_ihf_4stem_zftrubo_config.yaml",
+        "primary_artifact": "scnet_masked_xl_ihf_4stem_zftrubo.ckpt",
+        "source": "mvsepless"
+      },
+      "display_alias": "SCNet \u2014 Masked XL IHF (4 Stems) \u00b7 ZFTurbo",
+      "lifecycle": "retired",
+      "stem_semantics": {
+        "contexts": {
+          "full_mix": {
+            "logical_primary": "vocal.vocals",
+            "outputs": [
+              {
+                "native": "drums",
+                "role": "instrument.drums"
+              },
+              {
+                "native": "bass",
+                "role": "instrument.bass"
+              },
+              {
+                "native": "other",
+                "role": "residual.other"
+              },
+              {
+                "native": "vocals",
+                "role": "vocal.vocals"
+              }
+            ]
+          }
+        },
+        "intent": "multi_stem",
+        "native_signature": [
+          "drums",
+          "bass",
+          "other",
+          "vocals"
+        ],
         "review_note": "catalogue_id=mdx:scnet_masked_xl_ihf_4stem_zftrubo; source=mvsepless; metadata_source=bundled_yaml:scnet_masked_xl_ihf_4stem_zftrubo_config.yaml; native_signature=drums|bass|other|vocals; backend_primary=drums; backend_target=; reviewed_contexts=full_mix"
+      }
+    },
+    "mdx:scnet_masked_xl_ihf_4stem_zfturbo": {
+      "catalogue_evidence": {
+        "catalogue_label": "SCNet Masked 4 Stems XL IHF by ZFTurbo",
+        "config_yaml": "scnet_masked_xl_ihf_4stem_zfturbo_config.yaml",
+        "metadata_source": "remote_yaml:scnet_masked_xl_ihf_4stem_zfturbo_config.yaml",
+        "primary_artifact": "scnet_masked_xl_ihf_4stem_zfturbo.ckpt",
+        "source": "mvsepless"
+      },
+      "lifecycle": "current",
+      "stem_semantics": {
+        "contexts": {
+          "full_mix": {
+            "logical_primary": "vocal.vocals",
+            "outputs": [
+              {
+                "native": "drums",
+                "role": "instrument.drums"
+              },
+              {
+                "native": "bass",
+                "role": "instrument.bass"
+              },
+              {
+                "native": "other",
+                "role": "residual.other"
+              },
+              {
+                "native": "vocals",
+                "role": "vocal.vocals"
+              }
+            ]
+          }
+        },
+        "intent": "multi_stem",
+        "native_signature": [
+          "drums",
+          "bass",
+          "other",
+          "vocals"
+        ],
+        "review_note": "catalogue_id=mdx:scnet_masked_xl_ihf_4stem_zfturbo; source=mvsepless; metadata_source=bundled_yaml:scnet_masked_xl_ihf_4stem_zfturbo_config.yaml; native_signature=drums|bass|other|vocals; backend_primary=drums; backend_target=; reviewed_contexts=full_mix"
       }
     },
     "mdx:scnet_mid_side2_gilliaaan": {
@@ -18290,7 +18560,8 @@
         "primary_artifact": "scnet_tran_4stem_zftrubo.ckpt",
         "source": "mvsepless"
       },
-      "lifecycle": "current",
+      "display_alias": "SCNet \u2014 Tran (4 Stems) \u00b7 ZFTurbo",
+      "lifecycle": "retired",
       "stem_semantics": {
         "contexts": {
           "full_mix": {
@@ -18323,6 +18594,49 @@
           "vocals"
         ],
         "review_note": "catalogue_id=mdx:scnet_tran_4stem_zftrubo; source=mvsepless; metadata_source=bundled_yaml:scnet_tran_4stem_zftrubo_config.yaml; native_signature=drums|bass|other|vocals; backend_primary=drums; backend_target=; reviewed_contexts=full_mix"
+      }
+    },
+    "mdx:scnet_tran_4stem_zfturbo": {
+      "catalogue_evidence": {
+        "catalogue_label": "SCNet Tran 4 Stems by ZFTurbo",
+        "config_yaml": "scnet_tran_4stem_zfturbo_config.yaml",
+        "metadata_source": "remote_yaml:scnet_tran_4stem_zfturbo_config.yaml",
+        "primary_artifact": "scnet_tran_4stem_zfturbo.ckpt",
+        "source": "mvsepless"
+      },
+      "lifecycle": "current",
+      "stem_semantics": {
+        "contexts": {
+          "full_mix": {
+            "logical_primary": "vocal.vocals",
+            "outputs": [
+              {
+                "native": "drums",
+                "role": "instrument.drums"
+              },
+              {
+                "native": "bass",
+                "role": "instrument.bass"
+              },
+              {
+                "native": "other",
+                "role": "residual.other"
+              },
+              {
+                "native": "vocals",
+                "role": "vocal.vocals"
+              }
+            ]
+          }
+        },
+        "intent": "multi_stem",
+        "native_signature": [
+          "drums",
+          "bass",
+          "other",
+          "vocals"
+        ],
+        "review_note": "catalogue_id=mdx:scnet_tran_4stem_zfturbo; source=mvsepless; metadata_source=bundled_yaml:scnet_tran_4stem_zfturbo_config.yaml; native_signature=drums|bass|other|vocals; backend_primary=drums; backend_target=; reviewed_contexts=full_mix"
       }
     },
     "mdx:scnet_xl_4stem_starrytong": {

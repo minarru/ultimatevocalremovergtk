@@ -357,7 +357,6 @@ class ProjectModelDisplayTests(unittest.TestCase):
             "mdx:bs_speech_alicen": "BandSplit Roformer — SpeechSep · AliceN",
             "mdx:bs_mag_3179_anvuew": "BandSplit Roformer — Mag (3179) · Anvuew",
             "mdx:bs_karaoke_becruily": ("BandSplit Roformer — Karaoke · Becruily & Frazer"),
-            "mdx:bs_gtr_xlancer": "BandSplit Roformer — Guitar · Kimberley Xlance",
             "mdx:bs_siamese_vocals_unwa": "BandSplit Roformer — Siamese Vocals · Unwa",
             "mdx:bs_inst_exp_vlp_unwa": (
                 "BandSplit Roformer — Instrumental EXP Value Residual · Unwa"

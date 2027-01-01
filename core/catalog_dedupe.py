@@ -320,3 +320,28 @@ def _dedupe(
             evidence, owner = found[0]
             duplicates[label] = CatalogueDuplicate(owner, evidence)
     return kept, duplicates
+
+
+def rehosted_checkpoint_aliases(
+    catalogue: Mapping[str, Any], kept: Mapping[str, Any]
+) -> Dict[str, str]:
+    """Map reviewed rehost filenames that no source lists to their kept row.
+
+    Upstream renames a checkpoint by replacing its row, so the old filename
+    leaves the catalogue and deduplication never sees it. A copy installed
+    under that name is still the kept row's checkpoint.
+    """
+    from .checkpoint_identities import load_checkpoint_identities
+
+    listed = {primary_checkpoint_url(model) for model in catalogue.values()}
+    owners: Dict[str, str] = {}
+    for label, model in kept.items():
+        name = primary_checkpoint_name(model)
+        if name:
+            owners.setdefault(name.casefold(), label)
+    aliases: Dict[str, str] = {}
+    for url, checkpoint in load_checkpoint_identities().rehosts.items():
+        owner = owners.get(checkpoint.casefold())
+        if owner is not None and url not in listed:
+            aliases[os.path.basename(unquote(urlsplit(url).path))] = owner
+    return aliases

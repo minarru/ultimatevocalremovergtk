@@ -21,7 +21,25 @@ _OUTPUTS = {
         (None, "vocal.lead"),
         ("other", "mix.instrumental_with_backing_vocals"),
     ),
+    "mbr_karaoke06122026_gabox": (
+        (None, "vocal.lead"),
+        ("other", "mix.instrumental_with_backing_vocals"),
+    ),
+    "mbr_karaoke_invert_hy_gabox_aufr33": (
+        (None, "vocal.lead"),
+        ("other", "mix.instrumental_with_backing_vocals"),
+    ),
+    "bs_piano_guitar_becruily": (
+        ("piano", "instrument.piano"),
+        ("guitar", "instrument.guitar"),
+        ("other", "residual.other"),
+    ),
 }
+_INVERT_KARAOKE = (
+    "mbr_karaoke30112026_gabox",
+    "mbr_karaoke06122026_gabox",
+    "mbr_karaoke_invert_hy_gabox_aufr33",
+)
 
 
 class DecemberMvseplessReviewTests(unittest.TestCase):
@@ -59,16 +77,18 @@ class DecemberMvseplessReviewTests(unittest.TestCase):
 
     def test_invert_karaoke_routes_native_other_to_backing_in_vocal_split(self) -> None:
         registry = load_model_manifest()
-        semantics = resolve_model_stem_semantics(
-            "mdx:mbr_karaoke30112026_gabox",
-            native_stems=("other",),
-            context=StemProcessingContext.VOCAL_SPLIT,
-            registry=registry.stems,
-        )
-        self.assertEqual(semantics.status, StemReviewStatus.REVIEWED)
-        primary = next(out for out in semantics.outputs if out.logical_primary)
-        self.assertEqual(str(primary.role), "vocal.backing")
-        self.assertEqual(primary.native.raw if primary.native else None, "other")
+        for basename in _INVERT_KARAOKE:
+            with self.subTest(model=basename):
+                semantics = resolve_model_stem_semantics(
+                    f"mdx:{basename}",
+                    native_stems=("other",),
+                    context=StemProcessingContext.VOCAL_SPLIT,
+                    registry=registry.stems,
+                )
+                self.assertEqual(semantics.status, StemReviewStatus.REVIEWED)
+                primary = next(out for out in semantics.outputs if out.logical_primary)
+                self.assertEqual(str(primary.role), "vocal.backing")
+                self.assertEqual(primary.native.raw if primary.native else None, "other")
 
     def test_limiting_roles_pair_as_removed_effect(self) -> None:
         registry = load_model_manifest()
