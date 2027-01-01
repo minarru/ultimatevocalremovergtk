@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import tempfile
+import time
 from typing import Callable, Iterable, List, Mapping, Optional, Sequence
 
 from . import paths
@@ -16,6 +18,15 @@ FallbackCallback = Callable[[str, Exception], None]
 #: Bounds for one input's sample length, matching the Preferences sample duration.
 SAMPLE_LENGTH_MIN = 5.0
 SAMPLE_LENGTH_MAX = 120.0
+
+#: Cached clips no run has used for this long are deleted.
+SAMPLE_CLIP_MAX_AGE_SECONDS = 7 * 24 * 60 * 60
+
+# Files this module writes: published clips, and temporaries a killed run left behind.
+# Clips from before the "v2" names kept the input's own extension.
+_CLIP_NAME = re.compile(
+    r".*_[0-9.]+s_(?:v2_[0-9a-f]{12}\.wav|[0-9a-f]{12}(?:\.[^.]*)?)|\.sample-.*\.wav", re.DOTALL
+)
 
 
 def sample_start(starts: Mapping[str, float], path: str) -> float:
@@ -61,12 +72,49 @@ def seconds_text(seconds: float) -> str:
 
 def _clip_cache_path(source: str, duration: float, start: float = 0.0) -> str:
     base = os.path.basename(source)
-    # Whole-second lengths and a start of 0 keep the key earlier clips were cached under.
     length = seconds_text(duration)
     key = f"{source}:{length}" if start == 0 else f"{source}:{length}:{start:.3f}"
+    try:
+        # A file replaced under the same name must not reuse the old file's clip.
+        stat = os.stat(source)
+        key += f":{stat.st_mtime_ns}:{stat.st_size}"
+    except OSError:
+        pass
     digest = hashlib.md5(key.encode(), usedforsecurity=False).hexdigest()[:12]
     stem, _ext = os.path.splitext(base)
     return os.path.join(paths.SAMPLE_CLIP_PATH, f"{stem}_{length}s_v2_{digest}.wav")
+
+
+def cleanup_stale_sample_clips() -> int:
+    """Delete cached clips unused for a week; returns how many were removed.
+
+    Only files named like this module's own clips are touched.
+    """
+    cutoff = time.time() - SAMPLE_CLIP_MAX_AGE_SECONDS
+    removed = 0
+    try:
+        names = os.listdir(paths.SAMPLE_CLIP_PATH)
+    except OSError:
+        return 0
+    for name in names:
+        if _CLIP_NAME.fullmatch(name) is None:
+            continue
+        path = os.path.join(paths.SAMPLE_CLIP_PATH, name)
+        try:
+            if os.path.getmtime(path) < cutoff:
+                os.unlink(path)
+                removed += 1
+        except OSError:
+            pass
+    return removed
+
+
+def _mark_used(clip_path: str) -> None:
+    """Restart a reused clip's expiry, which counts from its modification time."""
+    try:
+        os.utime(clip_path)
+    except OSError:
+        pass
 
 
 def prepare_input_paths(
@@ -106,6 +154,7 @@ def prepare_input_paths(
                 "model",
                 f"sample clip cache hit file={os.path.basename(path)!r} start={start:.3f}s",
             )
+            _mark_used(clip_path)
             prepared.append(clip_path)
             continue
 
@@ -144,4 +193,6 @@ def prepare_input_paths(
                     os.unlink(temporary_path)
                 except FileNotFoundError:
                     pass
+    # After preparing, so clips this run reuses have been marked as used.
+    cleanup_stale_sample_clips()
     return prepared

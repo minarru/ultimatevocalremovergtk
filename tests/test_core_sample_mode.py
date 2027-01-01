@@ -3,6 +3,7 @@
 import hashlib
 import os
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -12,6 +13,7 @@ import soundfile as sf
 
 from core.sample_mode import (
     _clip_cache_path,
+    cleanup_stale_sample_clips,
     fitted_sample_start,
     has_custom_range,
     prepare_input_paths,
@@ -60,6 +62,50 @@ class SampleModeTests(unittest.TestCase):
         with patch('soundfile.SoundFile', side_effect=AssertionError('decoded cached input')):
             self.assertEqual(prepare_input_paths(self.settings, [str(self.source)]), clips)
 
+    def test_replaced_source_gets_a_new_clip(self):
+        [first] = prepare_input_paths(self.settings, [str(self.source)])
+        before = self.source.stat()
+        sf.write(self.source, -self.audio, 8000, subtype='PCM_24')
+        # A coarse clock could otherwise give both versions the same timestamp.
+        os.utime(self.source, ns=(before.st_atime_ns, before.st_mtime_ns + 1_000_000))
+        [second] = prepare_input_paths(self.settings, [str(self.source)])
+        self.assertNotEqual(first, second)
+        np.testing.assert_array_equal(sf.read(second, dtype='float32')[0], self._expected(0))
+
+    def _age(self, path: Path, days: float) -> None:
+        old = time.time() - days * 86400
+        os.utime(path, (old, old))
+
+    def test_unused_clips_expire_and_other_files_stay(self):
+        self.cache.mkdir()
+        names = {
+            'expired': 'song_30s_v2_0123456789ab.wav',
+            'legacy': 'song_30s_0123456789ab.flac',
+            'partial': '.sample-abc123.wav',
+            'recent': 'other_12.5s_v2_ba9876543210.wav',
+            'foreign': 'my recording.wav',
+        }
+        for name in names.values():
+            (self.cache / name).write_bytes(b'x')
+        for key in ('expired', 'legacy', 'partial', 'foreign'):
+            self._age(self.cache / names[key], 8)
+        self.assertEqual(cleanup_stale_sample_clips(), 3)
+        self.assertEqual(
+            {path.name for path in self.cache.iterdir()}, {names['recent'], names['foreign']}
+        )
+
+    def test_run_expires_old_clips_but_keeps_the_ones_it_uses(self):
+        [clip] = prepare_input_paths(self.settings, [str(self.source)])
+        unused = self.cache / 'song_30s_v2_0123456789ab.wav'
+        unused.write_bytes(b'x')
+        self._age(Path(clip), 8)
+        self._age(unused, 8)
+        self.assertEqual(prepare_input_paths(self.settings, [str(self.source)]), [clip])
+        self.assertEqual(list(self.cache.iterdir()), [Path(clip)])
+
+    def test_cleanup_without_a_clip_folder_does_nothing(self):
+        self.assertEqual(cleanup_stale_sample_clips(), 0)
+
     def test_cache_name_is_versioned_and_independent_of_input_extension(self):
         clip = _clip_cache_path('/tmp/music.m4a', 5)
         self.assertTrue(clip.endswith('.wav'))
@@ -83,7 +129,7 @@ class SampleModeTests(unittest.TestCase):
         [clip] = prepare_input_paths(self.settings, [str(self.source)])
         np.testing.assert_array_equal(sf.read(clip, dtype='float32')[0], self._expected(8000))
 
-    def test_zero_start_keeps_the_original_cache_name(self):
+    def test_zero_start_adds_nothing_to_the_cache_key(self):
         digest = hashlib.md5(b'/tmp/music.m4a:5', usedforsecurity=False).hexdigest()[:12]
         clip = _clip_cache_path('/tmp/music.m4a', 5, 0.0)
         self.assertTrue(clip.endswith(f'music_5s_v2_{digest}.wav'))

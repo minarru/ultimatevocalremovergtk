@@ -71,6 +71,7 @@ class UVRApplication(Adw.Application):
         # running from a read-only install) before any window/model work.
         ensure_data_dir()
         self._cleanup_stale_ensemble_temps()
+        self._cleanup_stale_sample_clips()
         from core.external_tools import log_external_tools_once
 
         log_external_tools_once()
@@ -116,6 +117,15 @@ class UVRApplication(Adw.Application):
         removed = cleanup_stale_ensemble_temps(cleanup_enabled)
         if removed and enabled("settings"):
             debug("settings", f"cleanup_stale_ensemble_temps removed={removed}")
+
+    @staticmethod
+    def _cleanup_stale_sample_clips() -> None:
+        from core.debug_log import debug, enabled
+        from core.sample_mode import cleanup_stale_sample_clips
+
+        removed = cleanup_stale_sample_clips()
+        if removed and enabled("settings"):
+            debug("settings", f"cleanup_stale_sample_clips removed={removed}")
 
     @staticmethod
     def _apply_saved_color_scheme():
