@@ -4,7 +4,7 @@ import importlib.util
 import os
 import sys
 import unittest
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 _SPEC = importlib.util.spec_from_file_location(
     "model_sweep",
@@ -1441,14 +1441,28 @@ class InterpreterGuardTests(unittest.TestCase):
         guard.assert_called_once_with(allow_reexec=False)
 
 
+def _torch_hidden_from_sweep() -> Any:
+    """Give ``model_sweep`` its own ``sys`` whose module table has no torch."""
+    from types import SimpleNamespace
+    from unittest import mock
+
+    modules = {name: module for name, module in sys.modules.items() if name != "torch"}
+    return mock.patch.object(
+        model_sweep, "sys", SimpleNamespace(**{**vars(sys), "modules": modules})
+    )
+
+
 class ScratchCleanupTests(unittest.TestCase):
     """main() must not leak its top-level uvr-sweep-* scratch directory."""
 
     # main() asserts the sweep parent is torch-free. Another test module in the
-    # same process may already have imported torch, so the main() calls below
-    # hide it for the duration rather than weakening the production assert.
+    # same process may already have imported torch, or be importing it on a
+    # thread, so the main() calls below show the sweep a module table without it
+    # rather than weakening the production assert or unloading torch for everyone.
 
-    def _run_main(self, argv: List[str]) -> Tuple[int, str]:
+    def _run_main(
+        self, argv: List[str], *, collect_installed: Callable[..., Any] | None = None
+    ) -> Tuple[int, str]:
         from unittest import mock
 
         captured: Dict[str, Any] = {}
@@ -1464,16 +1478,35 @@ class ScratchCleanupTests(unittest.TestCase):
 
         job = model_sweep.SweepJob(id="fake", kind="mdx", method="mdx", model="Fake")
         with (
-            mock.patch.object(model_sweep, "collect_installed", return_value=_installed()),
+            mock.patch.object(
+                model_sweep,
+                "collect_installed",
+                side_effect=collect_installed or (lambda *_a, **_k: _installed()),
+            ),
             mock.patch.object(model_sweep, "discover_jobs", return_value=[job]),
             mock.patch.object(model_sweep, "sweep", fake_sweep),
             mock.patch("core.ModelRepository"),
             mock.patch("core.settings.Settings.load"),
-            mock.patch.dict(sys.modules),
+            _torch_hidden_from_sweep(),
         ):
-            sys.modules.pop("torch", None)
             rc = model_sweep.main(argv)
         return rc, captured["root"]
+
+    def test_hiding_torch_leaves_loaded_modules_alone(self) -> None:
+        """A window test's warm-up thread may load torch while main() runs."""
+        name = "uvr_test_loaded_meanwhile"
+        self.addCleanup(sys.modules.pop, name, None)
+        torch_before = sys.modules.get("torch")
+        torch_during: List[Any] = []
+
+        def load_module(*_args: Any, **_kwargs: Any) -> Any:
+            torch_during.append(sys.modules.get("torch"))
+            sys.modules[name] = type(sys)(name)
+            return _installed()
+
+        self._run_main([], collect_installed=load_module)
+        self.assertEqual(torch_during, [torch_before])
+        self.assertIn(name, sys.modules)
 
     def test_main_removes_scratch_root_on_success(self) -> None:
         rc, root = self._run_main([])
@@ -1504,9 +1537,8 @@ class ScratchCleanupTests(unittest.TestCase):
             mock.patch.object(model_sweep, "sweep", boom),
             mock.patch("core.ModelRepository"),
             mock.patch("core.settings.Settings.load"),
-            mock.patch.dict(sys.modules),
+            _torch_hidden_from_sweep(),
         ):
-            sys.modules.pop("torch", None)
             with self.assertRaises(RuntimeError):
                 model_sweep.main([])
         self.assertFalse(os.path.exists(captured["root"]), "scratch dir leaked on exception")

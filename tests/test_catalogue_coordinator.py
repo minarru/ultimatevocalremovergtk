@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import sys
 import tempfile
 import threading
 import time
@@ -17,6 +16,7 @@ from core.access_policy import AccessPolicy
 from core.catalogue_coordinator import CatalogueCoordinator
 from core.catalogue_types import CatalogueDelta, DeltaKind, RefreshMode, SourceId
 from core.remote_catalog_cache import RemoteJsonSource
+from tests.module_patch import replaced_modules
 
 
 class _Clock:
@@ -507,7 +507,7 @@ class CatalogueCoordinatorTests(unittest.TestCase):
                 mock.patch.object(
                     loader, "open_upstream", side_effect=AssertionError("network")
                 ) as opener,
-                mock.patch.dict(sys.modules, {"core.downloads": None}),
+                replaced_modules({"core.downloads": None}),
             ):
                 sources = loader.default_sources()
                 for source_id in (SourceId.POLITREES, SourceId.EXTRAS, SourceId.MVSEPLESS):

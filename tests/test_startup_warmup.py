@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import os
-import sys
 import time
 import unittest
 from typing import TYPE_CHECKING, Any
 from unittest import mock
 from unittest.mock import Mock
+
+from tests.module_patch import replaced_modules
 
 if TYPE_CHECKING:
     from ui.startup import FirstFrameScheduler
@@ -346,7 +347,7 @@ class ApplicationStartupImportTests(_GtkRequiredTestCase):
         fake_app.run.return_value = 0
         fake_app._did_activate = True
         with (
-            mock.patch.dict(sys.modules, {"core.torch_checkpoint": None}),
+            replaced_modules({"core.torch_checkpoint": None}),
             mock.patch.object(application, "UVRApplication", return_value=fake_app),
             mock.patch.object(application.Settings, "load", return_value=Settings.defaults()),
             mock.patch("core.debug_log.configure_from_settings"),

@@ -12,6 +12,7 @@ from core.torch_checkpoint import (
     ensure_optional_checkpoint_stubs,
     load_torch_checkpoint,
 )
+from tests.module_patch import NOT_LOADED, replaced_modules
 
 
 class DemucsImportAliasTests(unittest.TestCase):
@@ -31,10 +32,7 @@ class DemucsImportAliasTests(unittest.TestCase):
             )
             expected = {alias: sys.modules[alias] for alias in aliases}
 
-            with patch.dict(sys.modules):
-                for alias in expected:
-                    sys.modules.pop(alias, None)
-
+            with replaced_modules(dict.fromkeys(aliases, NOT_LOADED)):
                 ensure_demucs_import_aliases()
 
                 for alias, module in expected.items():
@@ -47,10 +45,8 @@ class OptionalCheckpointStubTests(unittest.TestCase):
         import core.torch_checkpoint as mod
 
         mod._OPTIONAL_STUBS_INSTALLED = False
-        with patch.dict(sys.modules):
-            sys.modules.pop("bitsandbytes", None)
-            sys.modules.pop("bitsandbytes.optim", None)
-            sys.modules.pop("bitsandbytes.optim.adamw", None)
+        stubbed = ("bitsandbytes", "bitsandbytes.optim", "bitsandbytes.optim.adamw")
+        with replaced_modules(dict.fromkeys(stubbed, NOT_LOADED)):
             with patch(
                 "core.torch_checkpoint.importlib.import_module",
                 side_effect=ImportError("no bitsandbytes"),

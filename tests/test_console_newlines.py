@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -11,6 +10,7 @@ from bundled.constants import PROCESS_STOPPED_BY_USER
 from core.audio_tools import AudioTools
 from core.settings import Settings
 from engines.mdx_classic_batch import mdx_oom_reduce_batch_message
+from tests.module_patch import replaced_modules
 
 
 class ConsoleNewlineTests(unittest.TestCase):
@@ -29,7 +29,7 @@ class ConsoleNewlineTests(unittest.TestCase):
             tool = AudioTools(settings)
             matchering = mock.MagicMock()
             with (
-                mock.patch.dict(sys.modules, {"matchering": matchering}),
+                replaced_modules({"matchering": matchering}),
                 mock.patch.object(tool, "_save_format"),
             ):
                 tool.match_inputs(("target.wav", "reference.wav"), "track", captured.append)

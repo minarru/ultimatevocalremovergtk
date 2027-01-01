@@ -16,6 +16,7 @@ from core.audio_tools import AudioToolRunner, AudioTools
 from core.job_callbacks import JobCallbacks
 from core.processing_phase import ProcessingPhase
 from core.settings import Settings
+from tests.module_patch import replaced_modules
 
 
 class AudioToolPhaseTests(unittest.TestCase):
@@ -228,7 +229,7 @@ class AudioToolPhaseTests(unittest.TestCase):
             save_audiofile=lambda *args, **kwargs: None,
         )
         with (
-            patch.dict("sys.modules", {"matchering": match}),
+            replaced_modules({"matchering": match}),
             patch.object(
                 tool,
                 "_save_format",

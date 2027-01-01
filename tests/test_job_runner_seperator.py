@@ -9,6 +9,7 @@ from unittest import mock
 from core.job_runner import JobRunner
 from core.separator_run import run_separator
 from core.settings import Settings
+from tests.module_patch import replaced_modules
 
 
 class JobRunnerSeperatorTests(unittest.TestCase):
@@ -34,7 +35,7 @@ class JobRunnerSeperatorTests(unittest.TestCase):
         separator.seperate.return_value = plan
 
         with (
-            mock.patch.dict("sys.modules", {"engines.stem_writer": module}),
+            replaced_modules({"engines.stem_writer": module}),
             mock.patch("core.separator_run.release_separator") as release_mock,
         ):
             run_separator(runner, separator)
@@ -50,7 +51,7 @@ class JobRunnerSeperatorTests(unittest.TestCase):
         separator = mock.MagicMock()
         separator.seperate.side_effect = ValueError("fail")
         with (
-            mock.patch.dict("sys.modules", {"engines.stem_writer": module}),
+            replaced_modules({"engines.stem_writer": module}),
             mock.patch("core.separator_run.release_separator") as release_mock,
         ):
             with self.assertRaises(ValueError):
@@ -137,7 +138,7 @@ class JobRunnerSeperatorTests(unittest.TestCase):
                 assert self._target is not None
                 self._target(*self._args)
 
-        with mock.patch.dict("sys.modules", {"kthread": mock.Mock(KThread=_DeferredThread)}):
+        with replaced_modules({"kthread": mock.Mock(KThread=_DeferredThread)}):
             with mock.patch("core.job_runner.prepare_input_paths", prepare):
                 with mock.patch.object(
                     runner,
