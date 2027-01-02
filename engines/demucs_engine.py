@@ -185,7 +185,11 @@ class SeperateDemucs(SeperateAttributes):
 
             mix = torch.as_tensor(mix, dtype=torch.float32, device=self.device)
             ref = mix.mean(0)
-            mix_infer = (mix - ref.mean()) / ref.std()
+            scale = ref.std()
+            if not scale > 0:
+                # Silence, or channels that cancel out: nothing to normalize by.
+                scale = torch.ones_like(scale)
+            mix_infer = (mix - ref.mean()) / scale
 
             # Demucs hybrid nets are not fp16-safe under torch.autocast (NaN stems).
             # UVR_AUTOCAST still applies to VR / MDX / Roformer paths.
@@ -223,7 +227,7 @@ class SeperateDemucs(SeperateAttributes):
                         ),
                     )[0]
 
-            sources = (sources.float() * ref.std() + ref.mean()).cpu().numpy()
+            sources = (sources.float() * scale + ref.mean()).cpu().numpy()
             sources[[0, 1]] = sources[[1, 0]]
 
             if self.is_pitch_change:

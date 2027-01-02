@@ -26,6 +26,7 @@ from .ensembler import (
 from .model_config import ModelConfig
 from .run_estimate import combine_progress_local_step
 from .run_loop import FileState, _write_captured_stems
+from .stem_levels import StemLevelStats, export_format_can_clip, scale_audio
 from .stem_roles import StemRoleId
 from .stems import StemRoute, StemRouteKind, run_export_routes, select_stem_routes
 
@@ -75,6 +76,32 @@ def _model_output_label(model: ModelConfig) -> str:
     )
 
 
+def _collect_stem_levels(runner: Any, state: FileState) -> None:
+    """Merge the level measurement of the chunk that just finished."""
+    stats = getattr(runner, "_last_stem_levels", None)
+    if not isinstance(stats, StemLevelStats):
+        return
+    previous = state.scratch.get("stem_levels")
+    state.scratch["stem_levels"] = stats if previous is None else previous.merged(stats)
+
+
+def _resolve_stem_gain(state: FileState) -> float:
+    """One gain for the whole track, from every chunk of the current model."""
+    stats = state.scratch.pop("stem_levels", None)
+    if stats is None:
+        return 1.0
+    gain, messages = stats.resolve()
+    for message in messages:
+        state.callbacks.console(f"{message}\n")
+    return gain
+
+
+def _prevents_clipping(settings: Any) -> bool:
+    return bool(settings.process.prevent_export_clipping) and export_format_can_clip(
+        settings.process.save_format.value, resolve_wav_type_set(settings)
+    )
+
+
 class _SingleRunHooks:
     """Single-method naming, stem concat, and export for :func:`run_models_on_files`."""
 
@@ -117,6 +144,7 @@ class _SingleRunHooks:
     ) -> None:
         if not chunked:
             return
+        _collect_stem_levels(runner, state)
         parts = state.scratch["stem_parts"]
         stored_paths = state.scratch["stem_paths"]
         for stem_tag, arr in stems.items():
@@ -125,14 +153,15 @@ class _SingleRunHooks:
                 stored_paths[stem_tag] = paths[stem_tag]
 
     def after_model(self, runner: Any, state: FileState, model: Any) -> None:
-        from core.audio_chunking import concat_stems
+        from core.audio_chunking import join_chunk_stems
 
         parts = state.scratch.get("stem_parts") or {}
         if not (state.chunked and parts):
             return
         state.callbacks.report_phase(ProcessingPhase.JOINING)
+        gain = _resolve_stem_gain(state)
         final_stems = {
-            stem: concat_stems(chunk_parts, overlap_samples=state.ov_samples)
+            stem: scale_audio(join_chunk_stems(chunk_parts, state.chunks), gain)
             for stem, chunk_parts in parts.items()
         }
         state.callbacks.report_phase(ProcessingPhase.SAVING)
@@ -146,6 +175,7 @@ class _SingleRunHooks:
             mp3_bit_set=runner.settings.process.mp3_bitrate,
             flac_bit_set=runner.settings.process.flac_bit_depth,
             opus_bit_set=runner.settings.process.opus_bitrate,
+            prevent_clipping=_prevents_clipping(runner.settings),
         )
 
     def after_file(self, runner: Any, state: FileState) -> None:
@@ -249,6 +279,7 @@ class _EnsembleRunHooks:
             )
 
         if chunked:
+            _collect_stem_levels(runner, state)
             for stem_tag, arr in stems.items():
                 collected = planned.get(stem_tag)
                 if collected is not None:
@@ -258,14 +289,15 @@ class _EnsembleRunHooks:
             collect(stem_tag, arr)
 
     def after_model(self, runner: Any, state: FileState, model: Any) -> None:
-        from core.audio_chunking import concat_stems
+        from core.audio_chunking import join_chunk_stems
 
         scratch = state.scratch
         salvage_arrays: dict = {}
         if state.chunked:
             state.callbacks.report_phase(ProcessingPhase.JOINING)
+            gain = _resolve_stem_gain(state)
             for collected, parts in scratch["member_stem_parts"].items():
-                concat = concat_stems(parts, overlap_samples=state.ov_samples)
+                concat = scale_audio(join_chunk_stems(parts, state.chunks), gain)
                 scratch["ensemble_stem_arrays"].setdefault(collected.group_key, []).append(concat)
                 self.ensemble.remember_member(
                     str(getattr(model, "canonical_id", "") or ""), array=concat
@@ -285,6 +317,7 @@ class _EnsembleRunHooks:
                     mp3_bit_set=runner.settings.process.mp3_bitrate,
                     flac_bit_set=runner.settings.process.flac_bit_depth,
                     opus_bit_set=runner.settings.process.opus_bitrate,
+                    prevent_clipping=_prevents_clipping(runner.settings),
                 )
                 for key, path in scratch["member_paths"].items():
                     if os.path.isfile(path):

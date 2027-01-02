@@ -24,7 +24,6 @@ from bundled.constants import PROCESS_STOPPED_BY_USER
 from .audio_chunking import (
     DEFAULT_SAMPLE_RATE,
     chunk_count_for_samples,
-    overlaps_for_chunks,
     slice_mix,
 )
 from .console_text import file_heading, run_summary
@@ -186,18 +185,22 @@ def _write_captured_stems(
     mp3_bit_set: typing.Any,
     flac_bit_set: typing.Any,
     opus_bit_set: typing.Any = "192k",
+    prevent_clipping: bool = False,
 ) -> None:
     """Write deferred stem arrays to their original export paths."""
     import soundfile as sf
 
     from bundled.constants import FLAC
     from core.audio_io import flac_subtype, replace_audio_suffix, save_format
+    from core.stem_levels import scale_to_peak_limit
     from ml import spec_utils
 
     for stem_name, source in stem_arrays.items():
         path = stem_paths.get(stem_name)
         if not path:
             continue
+        if prevent_clipping:
+            source, _gain = scale_to_peak_limit(source)
         wave = spec_utils.normalize(
             source,
             is_normalization,
@@ -225,7 +228,6 @@ class FileState:
     decoded_mix: Any
     chunks: list
     chunked: bool
-    ov_samples: list
     base_text: str
     file_num: int
     total_files: int
@@ -387,7 +389,6 @@ def run_models_on_files(
                 f"Long-file chunking: {n_chunks} chunks "
                 f"({chunk_seconds:g}s, overlap {overlap_seconds:g}s)\n"
             )
-        ov_samples = overlaps_for_chunks(chunks) if chunked else []
 
         set_progress_bar = pausable_callback(
             runner,
@@ -405,7 +406,6 @@ def run_models_on_files(
             decoded_mix=decoded_mix,
             chunks=chunks,
             chunked=chunked,
-            ov_samples=ov_samples,
             base_text=base_text,
             file_num=file_num,
             total_files=total_files,
@@ -487,7 +487,6 @@ def run_models_on_files(
         _report_input_finished(runner, callbacks, audio_file)
         state.decoded_mix = None
         state.chunks = []
-        state.ov_samples = []
         decoded_mix = None
         chunks = None
         clear_gpu_cache(getattr(runner, "_last_backend_name", None))

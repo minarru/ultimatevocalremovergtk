@@ -23,6 +23,7 @@ from .runtime_compat import EngineLegacyOptions
 if TYPE_CHECKING:
     from core.model_config import ModelConfig
     from core.process_data import ProcessData
+    from core.stem_levels import StemLevelStats
 
 cpu = torch.device('cpu')
 
@@ -111,6 +112,7 @@ class SeperateAttributes(EngineLegacyOptions):
         self.is_save_all_outputs_ensemble = bool(process_data.is_save_all_outputs_ensemble)
         # Long-file chunking / ensemble scratch: keep stem arrays, skip disk write.
         self.capture_stems_only = bool(process_data.capture_stems_only)
+        self._deferred_stem_levels: StemLevelStats | None = None
         self.primary_stem: str = str(self.context.routing.primary_stem or "")  #
         self.secondary_stem: str = str(self.context.routing.secondary_stem or "")  #
         self.main_model_primary_stem_4_stem = main_model_primary_stem_4_stem
@@ -460,6 +462,7 @@ class SeperateAttributes(EngineLegacyOptions):
                     ),
                     master_vocal_source=master_vocal_source,
                     master_inst_source=master_inst_source,
+                    capture_into=self,
                 )
 
     def process_secondary_stem(
@@ -510,6 +513,7 @@ class SeperateAttributes(EngineLegacyOptions):
     ) -> dict:
         """Optionally match multi-stem levels to ``mix`` and/or prevent PCM clipping."""
         from core.stem_levels import (
+            StemLevelStats,
             apply_stem_level_options,
             export_format_can_clip,
             update_stem_mapping,
@@ -524,6 +528,13 @@ class SeperateAttributes(EngineLegacyOptions):
             self.save_format, self.wav_type_set
         )
         if not match_mix and not prevent:
+            return sources
+        if self.capture_stems_only:
+            # One chunk of a long file: a gain of its own would make the level
+            # jump at the join, so the run applies one gain after joining.
+            self._deferred_stem_levels = StemLevelStats.measure(
+                subset, mix, match_mix=match_mix, prevent=prevent
+            )
             return sources
         adjusted, messages = apply_stem_level_options(
             subset,

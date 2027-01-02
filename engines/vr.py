@@ -203,21 +203,18 @@ class SeperateVR(SeperateAttributes):
             "separate", "inference_vr", engine="SeperateVR", model=self.model_display_label
         ):
 
-            def _execute(X_mag_pad: typing.Any, roi_size: typing.Any):
+            def _execute(X_mag_pad: typing.Any, roi_size: typing.Any, *, tta_follows: bool = False):
                 patches = (X_mag_pad.shape[2] - 2 * self.model_run.offset) // roi_size
-                total_iterations = (
-                    patches // self.batch_size
-                    if not self.is_tta
-                    else (patches // self.batch_size) * 2
-                )
+                total_iterations = self.progress_value + math.ceil(patches / self.batch_size)
+                if tta_follows:
+                    # The shifted pass is padded by one more window.
+                    total_iterations += math.ceil((patches + 1) / self.batch_size)
                 self.model_run.eval()
                 with torch.inference_mode():
                     mask_parts = []
                     for i in range(0, patches, self.batch_size):
                         self.check_run_control()
                         self.progress_value += 1
-                        if self.progress_value >= total_iterations:
-                            self.progress_value = total_iterations
                         self.set_progress_bar(0.1, 0.8 / total_iterations * self.progress_value)
                         end = min(i + self.batch_size, patches)
                         # Stream patches per batch instead of materializing all windows.
@@ -268,7 +265,7 @@ class SeperateVR(SeperateAttributes):
             )
             X_mag_pad = np.pad(X_mag, ((0, 0), (0, 0), (pad_l, pad_r)), mode='constant')
             scale_mag_pad_inplace(X_mag_pad)
-            mask = _execute(X_mag_pad, roi_size)
+            mask = _execute(X_mag_pad, roi_size, tta_follows=bool(self.is_tta))
 
             if self.is_tta:
                 pad_l += roi_size // 2

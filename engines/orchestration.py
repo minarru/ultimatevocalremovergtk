@@ -76,7 +76,14 @@ def process_chain_model(
     master_inst_source: typing.Any = None,
     *,
     vocal_stem_base: str | None = None,
+    capture_into: Any = None,
 ):
+    """Run the vocal splitter on a finished vocal stem.
+
+    While a long file is processed in chunks the splitter buffers its outputs
+    instead of writing them; ``capture_into`` is the parent separator whose
+    buffers the run collects, so they are handed over to it.
+    """
     process_iteration = process_data.process_iteration
     process_iteration()
 
@@ -107,6 +114,13 @@ def process_chain_model(
         master_vocal_source=master_vocal_source,
     )
     secondary_sources = _run_seperator(seperator)
+
+    if capture_into is not None and getattr(process_data, "capture_stems_only", False):
+        for tag, source in seperator._ensemble_stem_buffers.items():
+            # Prefixed: the parent may emit a stem with the same tag.
+            key = f"vocal_split:{tag}"
+            capture_into._ensemble_stem_buffers[key] = source
+            capture_into._ensemble_stem_paths[key] = seperator._ensemble_stem_paths[tag]
 
     if type(secondary_sources) is dict:
         return secondary_sources

@@ -194,7 +194,7 @@ def _deverb_vocals(
         stem_path.replace(".wav", "_deverbed.wav"),
         stem_source_deverbed,
         samplerate=samplerate,
-        buffer_stem_name=buffer_stem_name,
+        buffer_stem_name=f"{buffer_stem_name}_deverbed" if buffer_stem_name else None,
         is_not_ensemble=is_not_ensemble,
     )
     _save_audio_file(
@@ -202,7 +202,7 @@ def _deverb_vocals(
         stem_path.replace(".wav", "_reverb_only.wav"),
         stem_source_2,
         samplerate=samplerate,
-        buffer_stem_name=buffer_stem_name,
+        buffer_stem_name=f"{buffer_stem_name}_reverb_only" if buffer_stem_name else None,
         is_not_ensemble=is_not_ensemble,
     )
 

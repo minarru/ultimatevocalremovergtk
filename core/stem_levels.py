@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import typing
+from dataclasses import dataclass
 from typing import Dict, List, Mapping, MutableMapping, Optional, Tuple
 
 import numpy as np
@@ -118,6 +119,70 @@ def apply_stem_level_options(
             messages.append(f"Scaled stems to prevent export clipping (gain ×{gain:.3f})")
 
     return adjusted, messages
+
+
+@dataclass(frozen=True)
+class StemLevelStats:
+    """What :func:`apply_stem_level_options` needs, measured one chunk at a time.
+
+    Chunks of one track must share a gain, or the level jumps at every join. Each
+    chunk is measured, the measurements are merged, and the gain is applied to
+    the joined stems.
+    """
+
+    match_mix: bool = False
+    prevent: bool = False
+    mix_dot: float = 0.0
+    energy: float = 0.0
+    peak: float = 0.0
+
+    @classmethod
+    def measure(
+        cls,
+        stems: Mapping[str, np.ndarray],
+        mix: Optional[np.ndarray],
+        *,
+        match_mix: bool,
+        prevent: bool,
+    ) -> StemLevelStats:
+        arrays = [np.asarray(value) for value in stems.values()]
+        mix_dot = energy = 0.0
+        if match_mix and mix is not None and len(arrays) >= 2:
+            mix_a = np.asarray(mix)
+            n = min(mix_a.shape[-1], *(arr.shape[-1] for arr in arrays))
+            summed = arrays[0][..., :n]
+            for arr in arrays[1:]:
+                summed = summed + arr[..., :n]
+            mix_dot = _dot64(summed, mix_a[..., :n])
+            energy = _dot64(summed, summed)
+        peak = max((peak_amplitude(arr) for arr in arrays), default=0.0) if prevent else 0.0
+        return cls(match_mix, prevent, mix_dot, energy, peak)
+
+    def merged(self, other: StemLevelStats) -> StemLevelStats:
+        return StemLevelStats(
+            self.match_mix or other.match_mix,
+            self.prevent or other.prevent,
+            self.mix_dot + other.mix_dot,
+            self.energy + other.energy,
+            max(self.peak, other.peak),
+        )
+
+    def resolve(self, *, peak_limit: float = 1.0) -> Tuple[float, List[str]]:
+        """Track-wide gain and its console messages, as for an unchunked run."""
+        gain = 1.0
+        messages: List[str] = []
+        if self.match_mix and self.energy > _GAIN_EPS:
+            matched = self.mix_dot / self.energy
+            if abs(matched - 1.0) > _GAIN_REPORT_TOL:
+                gain = matched
+                messages.append(f"Matched stem levels to mix (gain ×{matched:.3f})")
+        peak = self.peak * abs(gain)
+        if self.prevent and peak > peak_limit:
+            limit = peak_limit / peak
+            if abs(limit - 1.0) > _GAIN_REPORT_TOL:
+                gain *= limit
+                messages.append(f"Scaled stems to prevent export clipping (gain ×{limit:.3f})")
+        return gain, messages
 
 
 def scale_to_peak_limit(audio: np.ndarray, *, peak_limit: float = 1.0) -> Tuple[np.ndarray, float]:

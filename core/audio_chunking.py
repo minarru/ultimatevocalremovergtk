@@ -183,6 +183,26 @@ def concat_stems(
     return out
 
 
+def join_chunk_stems(
+    parts: Sequence[np.ndarray], chunks: Sequence[Tuple[int, int, np.ndarray]]
+) -> np.ndarray:
+    """Join one stem's export-shaped ``(samples, channels)`` parts, one per chunk.
+
+    Engines hand the writer samples-first arrays, while :func:`concat_stems`
+    joins channel-first ones. A part can also end early (VR's inverse STFT drops
+    the last partial hop), so each is fitted to its chunk first; otherwise every
+    later chunk would land early on the timeline.
+    """
+    fitted: List[np.ndarray] = []
+    for part, (start, end, _mix) in zip(parts, chunks, strict=True):
+        stem = np.asarray(part).T[:, : end - start]
+        missing = (end - start) - stem.shape[1]
+        if missing > 0:
+            stem = np.pad(stem, ((0, 0), (0, missing)))
+        fitted.append(stem)
+    return concat_stems(fitted, overlap_samples=overlaps_for_chunks(chunks)).T
+
+
 def overlaps_for_chunks(chunks: Sequence[Tuple[int, int, np.ndarray]]) -> List[int]:
     """Actual per-join sample overlap between consecutive ``slice_mix`` chunks.
 

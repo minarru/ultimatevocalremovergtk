@@ -229,7 +229,7 @@ class EnsembleFinalizationTests(unittest.TestCase):
             member_path = os.path.join(folder, "song Model (Side).wav")
             state: Any = SimpleNamespace(
                 chunked=True,
-                ov_samples=[],
+                chunks=[(0, 32, None)],
                 scratch={
                     "member_stem_parts": {side: [np.zeros((32, 2), dtype=np.float32)]},
                     "ensemble_stem_arrays": {},

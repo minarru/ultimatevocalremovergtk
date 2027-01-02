@@ -105,6 +105,7 @@ def run_separate_pass(seperator: typing.Any, *, runner: Any = None) -> dict:
         runner._active_separator = seperator
         runner._last_backend_name = getattr(seperator, "_backend_name", None)
         runner._last_captured_stem_paths = {}
+        runner._last_stem_levels = None
     try:
         if runner is not None:
             prepare_separator_vram(runner, seperator)
@@ -120,6 +121,7 @@ def run_separate_pass(seperator: typing.Any, *, runner: Any = None) -> dict:
         if runner is not None:
             stems = _capture_separator_stem_arrays(seperator)
             runner._last_captured_stem_paths = _capture_separator_stem_paths(seperator)
+            runner._last_stem_levels = getattr(seperator, "_deferred_stem_levels", None)
             return stems
         return sources
     finally:
