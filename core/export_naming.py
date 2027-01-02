@@ -53,9 +53,11 @@ def build_output_naming_context(
     ensemble_label: str | None = None,
     force_model_label: bool = False,
     force_ensemble_label: bool = False,
+    timestamp: str | None = None,
 ) -> OutputNamingContext:
+    """Build one track's naming; pass ``timestamp`` to reuse an earlier clock read."""
     track = track_basename_from_path(input_path)
-    timestamp = testing_timestamp_prefix(settings)
+    timestamp = timestamp or testing_timestamp_prefix(settings)
     track_base = format_track_base(
         track=track,
         model=model_label if settings.process.add_model_name or force_model_label else None,

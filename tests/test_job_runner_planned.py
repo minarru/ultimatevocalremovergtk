@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 from unittest.mock import Mock, patch
 
-from core.export_naming import OutputNamingContext
+from core.export_naming import OutputNamingContext, build_output_naming_context
 from core.job_callbacks import JobCallbacks
 from core.job_plan import PlannedInput, PlannedOutput
 from core.job_runner import JobRunner
@@ -312,6 +312,26 @@ class JobRunnerPlannedTests(unittest.TestCase):
         naming_for_file.assert_not_called()
         self.assertIn("ModelX", member.track_base)
         self.assertNotEqual(member.track_base, planned.naming.track_base)
+
+    def test_ensemble_member_naming_reuses_planned_timestamp(self) -> None:
+        """Test mode must not read the clock again: promotion matches the plan."""
+        settings = Settings.defaults()
+        settings.process.testing_audio = True
+        runner = JobRunner(settings)
+        with patch("core.export_naming.time.time", side_effect=(100, 200)):
+            naming = build_output_naming_context(
+                settings, "/in/song.wav", export_path="/out", file_index=2, file_total=2
+            )
+            runner._run_planned = (PlannedInput("/in/song.wav", naming, ()),)
+            member = runner._ensemble_member_naming_for_file(
+                "/in/song.wav",
+                export_path="/stage",
+                file_index=1,
+                file_total=1,
+                model_label="ModelX",
+            )
+        self.assertEqual(naming.track_base, "100 2-song")
+        self.assertEqual(member.track_base, "100 2-song ModelX")
 
     def test_naming_for_file_miss_raises_when_planned(self) -> None:
         settings = Settings.defaults()

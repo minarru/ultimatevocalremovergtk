@@ -572,8 +572,10 @@ class JobRunner:
 
         The index still comes from the plan: CLI workers receive one input at a
         time, so their local position would drop it and same-named inputs collide.
+        So does the test-mode timestamp, which a second clock read would change.
         """
         planned = self._planned_input_for_file(audio_file)
+        timestamp = planned.naming.timestamp if planned is not None else None
         if planned is not None and planned.naming.file_index is not None:
             file_index = planned.naming.file_index
             file_total = planned.naming.file_total
@@ -588,6 +590,7 @@ class JobRunner:
             file_total=file_total,
             model_label=model_label,
             force_model_label=True,
+            timestamp=timestamp,
         )
 
     def _prepare_paths_for_run(
