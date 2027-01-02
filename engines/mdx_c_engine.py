@@ -418,7 +418,9 @@ class SeperateMDXC(SeperateAttributes):
                 with torch.inference_mode():
                     req_shape = (S,) + tuple(mix.shape)
                     result = torch.zeros(req_shape, dtype=torch.float32, device=device)
-                    counter = torch.zeros(req_shape, dtype=torch.float32, device=device)
+                    # The overlap weight depends only on time, so every stem and
+                    # channel shares one row.
+                    counter = torch.zeros(mix.shape[1], dtype=torch.float32, device=device)
                     batch_data = []
                     batch_locations = []
 
@@ -491,7 +493,8 @@ class SeperateMDXC(SeperateAttributes):
                             batch_locations = []
 
                     # Normalize by the overlap counter and remove padding
-                    estimated_sources = result / counter.clamp(min=1e-10)
+                    # (in place: the stems of a long song are large).
+                    estimated_sources = result.div_(counter.clamp_(min=1e-10))
 
                     if length_init > 2 * (C - step) and (C - step > 0):
                         estimated_sources = estimated_sources[..., (C - step) : -(C - step)]
