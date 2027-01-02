@@ -568,7 +568,15 @@ class JobRunner:
         file_total: int,
         model_label: str,
     ) -> OutputNamingContext:
-        """Per-member basename; never rebased from ``PlannedInput.naming``."""
+        """Per-member basename; never rebased from ``PlannedInput.naming``.
+
+        The index still comes from the plan: CLI workers receive one input at a
+        time, so their local position would drop it and same-named inputs collide.
+        """
+        planned = self._planned_input_for_file(audio_file)
+        if planned is not None and planned.naming.file_index is not None:
+            file_index = planned.naming.file_index
+            file_total = planned.naming.file_total
         naming_input = os.path.abspath(audio_file)
         if self._run_path_map is not None:
             naming_input = self._run_path_map.get(naming_input, naming_input)

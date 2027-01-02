@@ -21,7 +21,11 @@ from cli.job import ResolvedJob, _device_override
 from cli.profiles import LoadedProfile, load_profile, save_profile
 from cli.replay import _flat_settings
 from core.blocking_runner import RunResult
-from core.export_naming import OutputNamingContext, format_stem_basename
+from core.export_naming import (
+    OutputNamingContext,
+    build_output_naming_context,
+    format_stem_basename,
+)
 from core.input_discovery import discover_inputs
 from core.job_callbacks import JobCallbacks
 from core.job_plan import (
@@ -901,6 +905,74 @@ class BatchExecutionTests(unittest.TestCase):
             self.assertEqual(outcome.exit_code, 0)
             self.assertTrue(os.path.isfile(os.path.join(output, "1-song (Vocals).wav")))
             self.assertTrue(os.path.isfile(os.path.join(output, "2-song (Vocals).wav")))
+
+    def test_multi_file_ensemble_promotes_retained_members(self) -> None:
+        """Member names carry the batch index although each worker sees one file."""
+        with tempfile.TemporaryDirectory() as root:
+            inputs = [os.path.join(root, folder, "song.wav") for folder in ("one", "two")]
+            for path in inputs:
+                os.makedirs(os.path.dirname(path))
+                open(path, "wb").close()
+            output = os.path.join(root, "out")
+            job = self.make_job(output, inputs)
+            job.command = "ensemble"
+            job.settings.ensemble.save_all_outputs = True
+            planned = []
+            for index, path in enumerate(inputs, start=1):
+                naming = build_output_naming_context(
+                    job.settings,
+                    path,
+                    export_path=output,
+                    file_index=index,
+                    file_total=len(inputs),
+                    ensemble_label="Ensembled",
+                    force_ensemble_label=True,
+                )
+                final = f"{format_stem_basename(naming.track_base, 'Vocals')}.wav"
+                planned.append(
+                    PlannedInput(
+                        path, naming, (PlannedOutput(os.path.join(output, final), "Vocals"),)
+                    )
+                )
+            job.resolved = _core_job("ensemble", job.settings, tuple(planned), output)
+
+            def separate(
+                self: JobRunner, paths: list[str], _callbacks: JobCallbacks, _mode: str
+            ) -> None:
+                stage = self.settings.process.export_path
+                # One folder for both inputs, as when two runs share a timestamp.
+                members = os.path.join(stage, "Ensembled_Outputs_1")
+                os.makedirs(members)
+                for index, path in enumerate(paths, start=1):
+                    kwargs: dict[str, Any] = {"file_index": index, "file_total": len(paths)}
+                    final = self._naming_for_file(path, export_path=stage, **kwargs)
+                    bases = [(stage, final.track_base)]
+                    for model in ("Model A", "Model B"):
+                        member = self._ensemble_member_naming_for_file(
+                            path, export_path=members, model_label=model, **kwargs
+                        )
+                        bases.append((members, member.track_base))
+                    for directory, base in bases:
+                        name = f"{format_stem_basename(base, 'Vocals')}.wav"
+                        with open(os.path.join(directory, name), "w", encoding="utf-8") as handle:
+                            handle.write(path)
+
+            with (
+                patch.object(JobRunner, "resolve_models", return_value=[]),
+                patch.object(JobRunner, "_run_separation", separate),
+            ):
+                outcome = run_batch(_args(), job)
+
+            self.assertEqual([item.get("error") for item in outcome.inputs], [None, None])
+            members = os.path.join(output, "Ensembled_Outputs_1")
+            for index, source in enumerate(inputs, start=1):
+                for path in (
+                    os.path.join(output, f"{index}-song Ensembled (Vocals).wav"),
+                    os.path.join(members, f"{index}-song Model A (Vocals).wav"),
+                    os.path.join(members, f"{index}-song Model B (Vocals).wav"),
+                ):
+                    with open(path, encoding="utf-8") as handle:
+                        self.assertEqual(handle.read(), source)
 
     def test_run_batch_passes_final_planned_for_runner_rebase(self) -> None:
         """planned stays under job.output; JobRunner rebases once onto the stage."""
