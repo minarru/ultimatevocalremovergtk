@@ -317,6 +317,10 @@ class WeightCacheTests(unittest.TestCase):
         primary.pre_proc_model.secondary_model = None
         primary.pre_proc_model.pre_proc_model = None
         primary.pre_proc_model.secondary_model_4_stem = []
+        for model in (primary, primary.secondary_model, primary.pre_proc_model):
+            model.vocal_split_model = None
+            model.is_denoise_model = False
+            model.is_deverb_vocals = False
 
         found = collect_run_model_paths([primary])
         self.assertEqual(

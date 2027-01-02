@@ -26,6 +26,12 @@ from core.debug_log import debug
 _MIN_FREE_BYTES = 2 * 1024**3  # 2 GiB
 _MIN_FREE_RATIO = 0.15
 
+# Loaded models kept between runs.
+DEFAULT_MAX_ENTRIES = 4
+# A batch may keep more, as long as their files fit in this share of free RAM.
+# Half leaves room for fp16 checkpoints, which double in size when loaded.
+_BATCH_RAM_SHARE = 0.5
+
 FileIdentity = Tuple[str, int, int]
 
 
@@ -128,7 +134,7 @@ class ModelWeightCache:
     mid-forward — this needs a per-run reservation, not just a bigger LRU.
     """
 
-    def __init__(self, max_entries: int = 4) -> None:
+    def __init__(self, max_entries: int = DEFAULT_MAX_ENTRIES) -> None:
         self.max_entries = max(1, int(max_entries))
         self._items: OrderedDict[tuple[Any, ...], CachedWeights] = OrderedDict()
         self._lock = threading.Lock()
@@ -181,19 +187,28 @@ class ModelWeightCache:
             self._items.move_to_end(key)
             if want_device:
                 self._device_resident_key = key
-            while len(self._items) > self.max_entries:
-                _evicted_key, evicted = self._items.popitem(last=False)
-                if self._device_resident_key == _evicted_key:
-                    self._device_resident_key = None
-                debug(
-                    "cache",
-                    f"weight cache evict kind={next(iter(_evicted_key), '')!r}",
-                )
-                self._destroy(evicted)
+            self._evict_excess_locked()
             debug(
                 "cache",
                 f"weight cache store kind={next(iter(key), '')!r} size={len(self._items)}",
             )
+
+    def set_capacity(self, max_entries: int) -> None:
+        """Change how many models stay loaded, evicting the oldest beyond it."""
+        with self._lock:
+            self.max_entries = max(1, int(max_entries))
+            self._evict_excess_locked()
+
+    def _evict_excess_locked(self) -> None:
+        while len(self._items) > self.max_entries:
+            _evicted_key, evicted = self._items.popitem(last=False)
+            if self._device_resident_key == _evicted_key:
+                self._device_resident_key = None
+            debug(
+                "cache",
+                f"weight cache evict kind={next(iter(_evicted_key), '')!r}",
+            )
+            self._destroy(evicted)
 
     def stash_separator(self, separator: Any) -> bool:
         """Move model handles from ``separator`` into the cache without destroying them."""
@@ -326,11 +341,57 @@ class ModelWeightCache:
         _close_ort(ort)
 
 
-_CACHE = ModelWeightCache(max_entries=4)
+_CACHE = ModelWeightCache()
 
 
 def get_weight_cache() -> ModelWeightCache:
     return _CACHE
+
+
+def available_ram_bytes() -> Optional[int]:
+    """Memory the system can hand out without swapping, or ``None`` if unknown."""
+    try:
+        with open("/proc/meminfo", encoding="ascii") as handle:
+            for line in handle:
+                if line.startswith("MemAvailable:"):
+                    return int(line.split()[1]) * 1024
+    except (OSError, ValueError, IndexError):
+        pass
+    return None
+
+
+def _weight_file_bytes(path: str) -> int:
+    """Size of one model's weights; Demucs bags name the files beside the yaml."""
+    if not path.lower().endswith(".yaml"):
+        return os.path.getsize(path)
+    import yaml
+
+    with open(path, encoding="utf-8") as handle:
+        bag = yaml.safe_load(handle)
+    signatures = tuple(f"{name}-" for name in bag["models"])
+    with os.scandir(os.path.dirname(path)) as entries:
+        return sum(entry.stat().st_size for entry in entries if entry.name.startswith(signatures))
+
+
+def run_cache_capacity(
+    model_paths: Iterable[str], *, input_count: int, available_bytes: Optional[int]
+) -> int:
+    """Cache size for a run that applies every model to each of its inputs.
+
+    Models rotate once per input, so an LRU even one entry short misses every
+    time and reloads all of them for every file. Keep them all when they fit in
+    memory; a partial increase would not help.
+    """
+    paths = set(model_paths)
+    if input_count < 2 or len(paths) <= DEFAULT_MAX_ENTRIES or available_bytes is None:
+        return DEFAULT_MAX_ENTRIES
+    try:
+        needed = sum(_weight_file_bytes(path) for path in paths)
+    except Exception:  # unreadable or unusual weights: keep the safe default
+        return DEFAULT_MAX_ENTRIES
+    if needed > available_bytes * _BATCH_RAM_SHARE:
+        return DEFAULT_MAX_ENTRIES
+    return len(paths)
 
 
 def _cuda_device_index(device: Any = None) -> int:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import dataclasses
 import json
 import os
@@ -136,6 +137,8 @@ def run_batch(args: Any, job: ResolvedJob) -> BatchOutcome:
         outcomes.append(item)
         emit_event(args, "input_finished", **item)
 
+    batch = contextlib.ExitStack()
+    batch.enter_context(shared_runner.batch(total))
     try:
         # One run per input: a completed input is promoted out of staging before
         # the next one starts, so a mid-batch death keeps what already finished.
@@ -291,6 +294,7 @@ def run_batch(args: Any, job: ResolvedJob) -> BatchOutcome:
             if failure is not None and getattr(args, "fail_fast", False):
                 break
     finally:
+        batch.close()
         shutil.rmtree(temp_root, ignore_errors=True)
         parent = os.path.dirname(temp_root)
         try:

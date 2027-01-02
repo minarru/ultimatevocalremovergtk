@@ -11,12 +11,13 @@ vocal-splitter / Demucs pre-process machinery. Audio tools live in
 :mod:`core.audio_tools`.
 """
 
+import contextlib
 import copy
 import os
 import time
 import typing
 from dataclasses import dataclass, replace
-from typing import TYPE_CHECKING, Any, List, Literal, Optional, Sequence
+from typing import TYPE_CHECKING, Any, Iterator, List, Literal, Optional, Sequence
 
 from bundled.constants import (
     DEMUCS_ARCH_TYPE,
@@ -88,6 +89,14 @@ def collect_run_model_paths(models: Sequence[ModelConfig]) -> set[str]:
             add(pre_proc)
         for stem_model in getattr(model, "secondary_model_4_stem", None) or []:
             add(stem_model)
+        add(getattr(model, "vocal_split_model", None))
+        for enabled, helper in (
+            ("is_denoise_model", "DENOISER_MODEL"),
+            ("is_deverb_vocals", "DEVERBER_MODEL"),
+        ):
+            helper_path = getattr(model, helper, None)
+            if getattr(model, enabled, False) and helper_path:
+                found.add(str(helper_path))
 
     for model in models:
         add(model)
@@ -139,6 +148,8 @@ class JobRunner:
         self._mdx_segment_override: Optional[int] = None
         self._ensemble_salvage_members: list[dict[str, Any]] = []
         self._last_oom_exported = False
+        self._batch_size = 0
+        self._weight_cache_reserved = False
         self._run_models: Sequence[Any] | None = None
         self._run_model_dependencies: typing.Mapping[str, Any] | None = None
         self._run_planned: Sequence[PlannedInput] | None = None
@@ -309,6 +320,9 @@ class JobRunner:
         operation_id: str | None,
     ) -> None:
         set_operation_id(operation_id)
+        owns_batch = not self._batch_size
+        if owns_batch:
+            self._batch_size = len(job.inputs)
         outcomes: list[InputOutcome] = []
         try:
             if models is not None:
@@ -393,6 +407,10 @@ class JobRunner:
             )
             callbacks.error(exc)
             _release_inference_resources(self, park_weights=True)
+        finally:
+            if owns_batch:
+                self._batch_size = 0
+                self._restore_weight_cache()
 
     def _run_one_planned(
         self,
@@ -755,6 +773,45 @@ class JobRunner:
                 identities.add(ident)
         self._run_protect_identities = identities
 
+    @contextlib.contextmanager
+    def batch(self, input_count: int) -> Iterator[None]:
+        """Treat the runs started inside as one batch of ``input_count`` inputs.
+
+        For callers that start one run per input: models stay cached from one
+        run to the next instead of being trimmed after each.
+        """
+        self._batch_size = input_count
+        try:
+            yield
+        finally:
+            self._batch_size = 0
+            self._restore_weight_cache()
+
+    def _reserve_weight_cache(self, models: Sequence[ModelConfig], *, batch_size: int) -> None:
+        """Keep every model of a multi-file run loaded when memory allows.
+
+        Decided once per batch: later inputs would see less free memory because
+        the models cached by the first one already occupy it.
+        """
+        if self._weight_cache_reserved:
+            return
+        self._weight_cache_reserved = True
+        from engines import model_weight_cache
+
+        # A resolved job runs its inputs one at a time; count the whole batch.
+        capacity = model_weight_cache.run_cache_capacity(
+            collect_run_model_paths(models),
+            input_count=max(batch_size, self._batch_size),
+            available_bytes=model_weight_cache.available_ram_bytes(),
+        )
+        model_weight_cache.get_weight_cache().set_capacity(capacity)
+
+    def _restore_weight_cache(self) -> None:
+        self._weight_cache_reserved = False
+        from engines import model_weight_cache
+
+        model_weight_cache.get_weight_cache().set_capacity(model_weight_cache.DEFAULT_MAX_ENTRIES)
+
     def _ensure_vram_for_job(
         self,
         callbacks: job_callbacks.JobCallbacks,
@@ -859,6 +916,7 @@ class JobRunner:
             self.iteration = 0
             self._build_all_models(models)
             self._set_run_protect_identities(models)
+            self._reserve_weight_cache(models, batch_size=len(paths))
             self._ensure_vram_for_job(callbacks)
             self.true_model_count = self._count_true_models(models)
             # CLI workers receive one input at a time; retain its batch position
@@ -889,4 +947,8 @@ class JobRunner:
                 except OSError:
                     pass
 
-        with_worker_lifecycle(self, callbacks, lifecycle_label, body)
+        try:
+            with_worker_lifecycle(self, callbacks, lifecycle_label, body)
+        finally:
+            if not self._batch_size:
+                self._restore_weight_cache()

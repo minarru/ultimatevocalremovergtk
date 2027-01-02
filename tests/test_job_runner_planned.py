@@ -439,7 +439,10 @@ class JobRunnerPlannedTests(unittest.TestCase):
 
         fake_ensemble = Mock()
         fake_ensemble.ensemble_folder_name = "/tmp/ens"
-        with patch("core.job_runner.import_separate_engines"):
+        with (
+            patch("core.job_runner.import_separate_engines"),
+            patch.object(runner, "_reserve_weight_cache"),
+        ):
             with patch.object(runner, "_prepare_paths_for_run", return_value=[]):
                 with patch.object(runner, "_build_all_models"):
                     with patch.object(runner, "_set_run_protect_identities"):
