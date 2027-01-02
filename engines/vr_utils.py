@@ -123,7 +123,6 @@ def vr_denoiser(
 
     # PreProcess
     X_mag = np.abs(X_spec)
-    X_phase = np.angle(X_spec)
 
     # Sep
     n_frame = X_mag.shape[2]
@@ -167,9 +166,9 @@ def vr_denoiser(
 
     # Post Proc
     if is_deverber:
-        v_spec = mask * X_mag * np.exp(1.0j * X_phase)
+        v_spec = mask * X_spec
     else:
-        v_spec = (1 - mask) * X_mag * np.exp(1.0j * X_phase)
+        v_spec = (1 - mask) * X_spec
 
     if mp is None:
         wave = spec_utils.spectrogram_to_wave_old(v_spec, hop_length=1024)
@@ -179,9 +178,7 @@ def vr_denoiser(
     wave = spec_utils.match_array_shapes(wave, X)
 
     if is_deverber:
-        # ``mask`` / ``X_mag`` / ``X_phase`` are untouched above, so deriving the
-        # reverb-only spectrogram here is equivalent to hoisting it.
-        y_spec = (1 - mask) * X_mag * np.exp(1.0j * X_phase)
+        y_spec = (1 - mask) * X_spec
         wave_2 = spec_utils.cmb_spectrogram_to_wave(y_spec, mp, is_v51_model=True).T
         wave_2 = spec_utils.match_array_shapes(wave_2, X)
         return wave, wave_2

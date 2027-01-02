@@ -101,13 +101,6 @@ def crop_center(h1: torch.Tensor, h2: torch.Tensor) -> torch.Tensor:
     return h1
 
 
-def preprocess(X_spec: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    X_mag = np.abs(X_spec)
-    X_phase = np.angle(X_spec)
-
-    return X_mag, X_phase
-
-
 def make_padding(width: int, cropsize: int, offset: int) -> tuple[int, int, int]:
     left = offset
     roi_size = cropsize - offset * 2

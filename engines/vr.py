@@ -242,7 +242,7 @@ class SeperateVR(SeperateAttributes):
                     mask = torch.cat(mask_parts, dim=2).detach().cpu().numpy()
                 return mask
 
-            def postprocess(mask: typing.Any, X_mag: typing.Any, X_phase: typing.Any):
+            def postprocess(mask: typing.Any):
                 is_non_accom_stem = False
                 for stem in NON_ACCOM_STEMS:
                     if stem == self.primary_stem:
@@ -253,12 +253,14 @@ class SeperateVR(SeperateAttributes):
                 if self.is_post_process:
                     mask = spec_utils.merge_artifacts(mask, thres=self.post_process_threshold)
 
-                y_spec = mask * X_mag * np.exp(1.0j * X_phase)
-                v_spec = (1 - mask) * X_mag * np.exp(1.0j * X_phase)
+                # The mask is real, so scaling the mixture keeps its phase; no
+                # need to rebuild it from magnitude and angle.
+                y_spec = mask * X_spec
+                v_spec = (1 - mask) * X_spec
 
                 return y_spec, v_spec
 
-            X_mag, X_phase = spec_utils.preprocess(X_spec)
+            X_mag = np.abs(X_spec)
             n_frame = X_mag.shape[2]
             pad_l, pad_r, roi_size = spec_utils.make_padding(
                 n_frame, self.window_size, self.model_run.offset
@@ -278,7 +280,7 @@ class SeperateVR(SeperateAttributes):
             else:
                 mask = mask[:, :, :n_frame]
 
-            y_spec, v_spec = postprocess(mask, X_mag, X_phase)
+            y_spec, v_spec = postprocess(mask)
 
             return y_spec, v_spec
 
